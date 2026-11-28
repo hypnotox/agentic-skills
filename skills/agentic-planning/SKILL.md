@@ -30,6 +30,6 @@ Treat the plan as a revisable route, not a frozen contract: files, order, mechan
 
 ## Review and persistence
 
-Before relying on a plan whose route meets the review trigger in `agentic-reviewing`, delegate a fresh-context assessment to `agentic-plan-reviewer` unless directly applicable independent review can be reused. This checkpoint authorizes delegation without a separate operator request, within permissions and role boundaries. Apply `agentic-reviewing` for reuse, activation, and fallback rules. Reconcile material findings against the settled outcome and constraints, and recheck conclusions affected by substantive revisions.
+Before relying on a plan whose route meets the review trigger in `agentic-reviewing`, delegate a fresh-context assessment to `agentic-plan-reviewer` unless directly applicable independent review can be reused. This checkpoint authorizes delegation without a separate operator request, within permissions and role boundaries. Apply `agentic-reviewing` for reuse and fallback rules. Reconcile material findings against the settled outcome and constraints, and recheck conclusions affected by substantive revisions.
 
 Keep plans in the active interaction by default; create or update a plan file only when requested or required by applicable repository instructions within write authority. Do not invent hidden state or a plan lifecycle.

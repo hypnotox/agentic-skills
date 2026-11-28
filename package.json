@@ -1,7 +1,7 @@
 {
   "name": "agentic-skills",
   "version": "0.1.0",
-  "description": "Repository-agnostic engineering and creative skills and role prompts for Claude Code, Codex, omp, and Pi.",
+  "description": "Repository-agnostic engineering and creative skills and role prompts for Claude Code, Antigravity, Codex, omp, and OpenCode.",
   "license": "AGPL-3.0-only",
   "author": "Josua Müller <hypnotox@pm.me>",
   "repository": {
@@ -15,6 +15,7 @@
     "plugin.json",
     "agents",
     "codex/agents",
+    "opencode/agents",
     "skills",
     "LICENSE",
     "NOTICE",
@@ -23,16 +24,17 @@
   "keywords": [
     "agent-skills",
     "claude-code-plugin",
+    "antigravity-plugin",
     "codex-plugin",
     "omp-plugin",
-    "pi-package"
+    "opencode"
   ],
   "scripts": {
     "generate": "node scripts/generate-agents.ts",
     "generate:check": "node scripts/generate-agents.ts --check",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "check": "npm run generate:check && npm run typecheck && npm test && claude plugin validate . && claude plugin validate --strict skills && claude plugin validate --strict agents"
+    "check": "npm run generate:check && npm run typecheck && npm test && claude plugin validate . && claude plugin validate --strict skills && claude plugin validate --strict agents && agy plugin validate ."
   },
   "devDependencies": {
     "@types/node": "*",
@@ -41,15 +43,5 @@
     "vitest": "*",
     "yaml": "*"
   },
-  "omp": {},
-  "pi": {
-    "skills": [
-      "./skills"
-    ]
-  },
-  "pi-subagents": {
-    "agents": [
-      "./agents"
-    ]
-  }
+  "omp": {}
 }

@@ -44,9 +44,9 @@ Route decision records to `agentic-premise-checker` (fit to outcome, material as
 
 One specialist is sufficient when one focus covers the task. Use multiple specialists (or separate `agentic-creative-reviewer` passes with distinct briefs, such as visual presentation vs. motion playback) only when distinct questions warrant separate judgment, not merely because roles exist. Absorb shared artifact questions into the applicable output review rather than automatically stacking `agentic-artifact-reviewer`. Focuses are not file-type boundaries or reasons to ignore an obvious material defect, but do not silently expand a review into a comprehensive audit.
 
-The parent selects coverage, consolidates related findings, reconciles them against evidence and agreed constraints, makes authorized corrections, refreshes affected checks, and reports material limitations. Review adds no approval stage and does not settle user-owned consequential choices. Reviewers do not delegate. When the harness exposes per-launch model or thinking overrides, use `agentic-subagents` to choose supported settings.
+The parent selects coverage, consolidates related findings, reconciles them against evidence and agreed constraints, makes authorized corrections, refreshes affected checks, and reports material limitations. Review adds no approval stage and does not settle user-owned consequential choices. Reviewers do not delegate.
 
-Use supported discovery and activation within applicable permissions before treating delegation as unavailable. If an explicit prohibition applies or no suitable reviewer can be made available, apply the relevant focus directly and disclose the reason and lack of independence. Absence of a separate operator request is not a prohibition.
+If an explicit prohibition applies or no suitable reviewer is available, apply the relevant focus directly and disclose the reason and lack of independence. Absence of a separate operator request is not a prohibition.
 
 ## Establish the review brief
 
