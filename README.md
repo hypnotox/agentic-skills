@@ -10,9 +10,7 @@ Each skill is a generic method. Read its canonical file for routing and procedur
 |---|---|
 | [`agentic-exploration`](skills/agentic-exploration/SKILL.md) | Orientation and bounded factual exploration |
 | [`agentic-artifact-design`](skills/agentic-artifact-design/SKILL.md) | Purpose, context, ownership, and maintenance of documents and assets |
-| [`agentic-visual-design`](skills/agentic-visual-design/SKILL.md) | Visual intent, composition, form, colour, and appearance in context |
-| [`agentic-typography`](skills/agentic-typography/SKILL.md) | Text roles, hierarchy, voice, placement, and rendered readability |
-| [`agentic-animation`](skills/agentic-animation/SKILL.md) | Staging, timing, dynamics, continuity, and playback assessment |
+| [`agentic-creative-design`](skills/agentic-creative-design/SKILL.md) | Visual composition, typography, and motion in actual presentation or playback |
 | [`agentic-brainstorming`](skills/agentic-brainstorming/SKILL.md) | Material outcome or system direction choices |
 | [`agentic-code-design`](skills/agentic-code-design/SKILL.md) | Target structure for agreed behavior |
 | [`agentic-debugging`](skills/agentic-debugging/SKILL.md) | Unexpected behavior or output in code or any other medium with an unknown cause |
@@ -21,15 +19,15 @@ Each skill is a generic method. Read its canonical file for routing and procedur
 | [`agentic-reviewing`](skills/agentic-reviewing/SKILL.md) | When independent review is warranted, shared review method, and specialist selection |
 | [`agentic-subagents`](skills/agentic-subagents/SKILL.md) | Model and thinking selection for delegation |
 
-Brainstorming, code design, planning, implementation, artifact design, visual design, typography, and animation own their applicable review checkpoints. Implementation includes result and task-level historical review. The [reviewing skill](skills/agentic-reviewing/SKILL.md) supplies the review trigger, review method, reuse rules, and specialist selection, including the roles that take decision records and specifications. Brainstorming calls the premise-checker directly; earlier exploration does not replace that second opinion.
+Brainstorming, code design, planning, implementation, artifact design, and creative design own their applicable review checkpoints. Implementation includes result and task-level historical review. The [reviewing skill](skills/agentic-reviewing/SKILL.md) supplies the review trigger, review method, reuse rules, specialist selection (including decision records and specifications), and follow-up routing. Brainstorming calls the premise-checker directly; earlier exploration does not replace that second opinion.
 
-Artifact design supplies the common purpose, consumer, context, and ownership questions for documents and assets; its prose guidance applies to prose. The producing task skill owns specialized method, evidence, and completion, with shared artifact questions included in its applicable review. Visual design spans illustration, graphics, interfaces, and 3D work; typography owns text treatment and placement, and animation owns movement over time. Select specialists for the distinct judgments the task needs. Appearance and readability require actual presentation evidence; motion quality requires continuous playback at the intended speed and context. Report qualities left unassessed when that evidence is unavailable.
+Artifact design supplies shared purpose, consumer, context, and ownership guidance for documents and assets, plus prose and instruction guidance. The producing task skill owns specialized method, evidence, and completion, with shared artifact questions absorbed into its applicable review. Creative design covers visual design (illustration, graphics, interfaces, 3D work, assets), typography (text treatment and carrier placement), and motion over time; apply only the sections relevant to the medium, and split review passes only when distinct judgments warrant them. Appearance and readability require actual presentation evidence; motion quality requires continuous playback at the intended speed and context. Leave uninspected qualities explicitly unassessed.
 
-Applicable workflow instructions authorize the coordinating agent to delegate the reviews they require and the exploration or implementation they permit, without a separate operator request. Required independent review uses a suitable available reviewer unless directly applicable review can be reused; exploration and implementation delegation remain optional. Task scope, write boundaries, explicit prohibitions, harness permissions, and child-role limits still apply. `agentic-subagents` configures delegation after the calling workflow supplies that authority.
+Applicable workflow instructions authorize the coordinating agent to delegate the reviews they require and the exploration or implementation they permit, without a separate operator request. Required independent review uses a suitable available reviewer unless directly applicable review can be reused; exploration and implementation delegation remain optional. Task scope, write boundaries, explicit prohibitions, harness permissions, and child-role limits still apply. When the active harness exposes per-launch model or thinking overrides, `agentic-subagents` configures them after the calling workflow supplies authorization.
 
 ## Delegated roles
 
-Start each child with a fresh conversation, without forking or inheriting the parent transcript. Provide a self-contained assignment with the outcome, task boundary, and relevant settled decisions. Applicable global and repository instructions should remain available; the brief need not duplicate them. Safety, permissions, and harness constraints remain authoritative. The role and brief set the boundary, while loaded skills supply method within it.
+Start each child with a fresh conversation, without forking or inheriting the parent transcript or its loaded guidance. Provide a self-contained assignment with the outcome, task boundary, relevant settled decisions, and any specialized criteria or principles the child needs. Applicable global and repository instructions should remain available; the brief need not duplicate them. Safety, permissions, and harness constraints remain authoritative. The role and brief set the boundary, while loaded skills supply method within it.
 
 | Role | Required brief |
 |---|---|
@@ -41,9 +39,7 @@ Start each child with a fresh conversation, without forking or inheriting the pa
 | [`agentic-plan-reviewer`](agents/plan-reviewer.md) | review brief |
 | [`agentic-instruction-reviewer`](agents/instruction-reviewer.md) | review brief |
 | [`agentic-artifact-reviewer`](agents/artifact-reviewer.md) | review brief |
-| [`agentic-visual-design-reviewer`](agents/visual-design-reviewer.md) | review brief |
-| [`agentic-typography-reviewer`](agents/typography-reviewer.md) | review brief |
-| [`agentic-animation-reviewer`](agents/animation-reviewer.md) | review brief |
+| [`agentic-creative-reviewer`](agents/creative-reviewer.md) | review brief |
 | [`agentic-retrospective-reviewer`](agents/retrospective-reviewer.md) | review brief; available work history, with gaps identified |
 
 The [shared reviewing skill](skills/agentic-reviewing/SKILL.md) guides direct review, reviewer selection, and delegation briefs. Each reviewer role carries its own report-only review contract. There is no generic reviewer role. Write `none` explicitly when no task-specific constraints apply; this does not discard applicable instructions. Cite the repository path for a load-bearing constraint when one exists. Source restrictions, desired detail, and existing verification evidence are optional.
@@ -85,7 +81,7 @@ Clone the whole repository into Codex's user [skills directory](https://learn.ch
 )
 ```
 
-The destination names must be unused; the commands do not replace an existing agent directory or symlink. Keep the full checkout: some skills link to `../../agents/*.md`, so copying only individual skill directories would lose their role references. For an existing checkout, link its root into `~/.agents/skills/agentic-skills` and its `codex/agents` directory into `${CODEX_HOME:-$HOME/.codex}/agents/agentic-skills`, using unused destination names. For project-only discovery, use the project's `.agents/skills/agentic-skills` and `.codex/agents/agentic-skills` instead.
+The destination names must be unused; the commands do not replace an existing agent directory or symlink. Keep the full checkout so the linked `codex/agents` directory stays in sync on `git pull`. For an existing checkout, link its root into `~/.agents/skills/agentic-skills` and its `codex/agents` directory into `${CODEX_HOME:-$HOME/.codex}/agents/agentic-skills`, using unused destination names. For project-only discovery, use the project's `.agents/skills/agentic-skills` and `.codex/agents/agentic-skills` instead.
 
 Restart Codex after installation. Check `/skills` for the skills listed above (Codex may prefix them with `agentic-skills:`), and refer to agents by their declared names, such as `agentic-explorer` or `agentic-implementation-reviewer`. Give each the [required brief](#delegated-roles) and explicitly choose fresh/no-history context using the installed Codex delegation tool's contract; do not assume its default is fresh. The TOML files set only `name`, `description`, and `developer_instructions`, leaving model, reasoning, tools, and permission configuration to Codex and the user.
 
@@ -127,7 +123,7 @@ omp --plugin-dir /absolute/path/to/agentic-skills
 omp plugin link /absolute/path/to/agentic-skills
 ```
 
-Choose one route. The marketplace installation and local link both expose the committed [`skills`](skills) and all twelve Markdown roles in [`agents`](agents), including all nine reviewers. The explicit `package.json` `omp` manifest is empty because omp discovers these conventional directories without extension modules or path mappings. No `pi-subagents`, Pi-specific overrides, generation, or build step is needed.
+Choose one route. The marketplace installation and local link both expose the committed [`skills`](skills) and all ten Markdown roles in [`agents`](agents), including all seven reviewers. The explicit `package.json` `omp` manifest is empty because omp discovers these conventional directories without extension modules or path mappings. No `pi-subagents`, Pi-specific overrides, generation, or build step is needed.
 
 The marketplace and `--plugin-dir` routes do not require Bun for this instruction-only package. Local-link removal goes through omp's npm/link plugin manager and requires `bun` on `PATH`. To persistently install a local checkout without that prerequisite, use `omp plugin marketplace add /absolute/path/to/agentic-skills` followed by the same marketplace install command.
 
@@ -201,16 +197,14 @@ Merge these Pi-specific settings into your existing user or project settings whi
       "agentic-plan-reviewer": {"systemPromptMode": "append", "inheritProjectContext": true, "inheritGlobalContext": true, "inheritSkills": true, "defaultContext": "fresh", "excludeTools": ["handoff_session"]},
       "agentic-instruction-reviewer": {"systemPromptMode": "append", "inheritProjectContext": true, "inheritGlobalContext": true, "inheritSkills": true, "defaultContext": "fresh", "excludeTools": ["handoff_session"]},
       "agentic-artifact-reviewer": {"systemPromptMode": "append", "inheritProjectContext": true, "inheritGlobalContext": true, "inheritSkills": true, "defaultContext": "fresh", "excludeTools": ["handoff_session"]},
-      "agentic-visual-design-reviewer": {"systemPromptMode": "append", "inheritProjectContext": true, "inheritGlobalContext": true, "inheritSkills": true, "defaultContext": "fresh", "excludeTools": ["handoff_session"]},
-      "agentic-typography-reviewer": {"systemPromptMode": "append", "inheritProjectContext": true, "inheritGlobalContext": true, "inheritSkills": true, "defaultContext": "fresh", "excludeTools": ["handoff_session"]},
-      "agentic-animation-reviewer": {"systemPromptMode": "append", "inheritProjectContext": true, "inheritGlobalContext": true, "inheritSkills": true, "defaultContext": "fresh", "excludeTools": ["handoff_session"]},
+      "agentic-creative-reviewer": {"systemPromptMode": "append", "inheritProjectContext": true, "inheritGlobalContext": true, "inheritSkills": true, "defaultContext": "fresh", "excludeTools": ["handoff_session"]},
       "agentic-retrospective-reviewer": {"systemPromptMode": "append", "inheritProjectContext": true, "inheritGlobalContext": true, "inheritSkills": true, "defaultContext": "fresh", "excludeTools": ["handoff_session"]}
     }
   }
 }
 ```
 
-These overrides append the specialist prompt to Pi's base prompt, load project and global instruction files, and expose discovered skills without inheriting the parent conversation. They keep Pi-specific runtime fields out of the cross-harness role prompts. Remove the obsolete `agentic-reviewer` override when updating an existing installation.
+These overrides append the specialist prompt to Pi's base prompt, load project and global instruction files, and expose discovered skills without inheriting the parent conversation. They keep Pi-specific runtime fields out of the cross-harness role prompts. Remove obsolete overrides (`agentic-reviewer`, `agentic-visual-design-reviewer`, `agentic-typography-reviewer`, `agentic-animation-reviewer`) when updating an existing installation.
 
 Use Pi's native `contact_supervisor` and parent `reply` mechanism for material clarification when available. Roles do not delegate further, and `handoff_session` remains excluded. Supported per-launch model and thinking choices may follow [`agentic-subagents`](skills/agentic-subagents/SKILL.md); effective Pi and `pi-subagents` configuration remains authoritative. This package adds no runtime routing.
 
@@ -228,7 +222,7 @@ The reviewer Markdown files in [`agents`](agents) and every TOML file in [`codex
 
 - [`templates/reviewers/template.md`](templates/reviewers/template.md) owns the common role boundary and composition.
 - [`templates/reviewers/roles`](templates/reviewers/roles) owns each reviewer's frontmatter, introduction, and `## Focus` section. Each source filename determines its output filename in `agents/`.
-- [`skills/agentic-reviewing/SKILL.md`](skills/agentic-reviewing/SKILL.md) owns the generic method. Its complete `## Review` and `## Report` sections are included in every reviewer; the selection and delegation guidance stays in the skill.
+- [`skills/agentic-reviewing/SKILL.md`](skills/agentic-reviewing/SKILL.md) owns the generic method. Its complete `## Review` and `## Report` sections are included in every reviewer; selection, delegation, and follow-up routing stay in the skill.
 
 [`scripts/generate-agents.ts`](scripts/generate-agents.ts) fills the template's four slots: `introduction`, `review`, `focus`, and `report`. Each slot must occur exactly once. No template processing happens in any harness. Explorer, premise-checker, and implementer remain handwritten in `agents/`.
 

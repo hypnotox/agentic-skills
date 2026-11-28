@@ -1,28 +1,28 @@
 ---
 name: agentic-subagents
-description: Choose model capability and thinking settings before a subagent launch, within available controls and user preferences.
+description: Choose model capability and thinking settings before a subagent launch when the active harness exposes supported controls, within user preferences.
 ---
 
 # Agentic subagents
 
-Use this guidance to configure delegation prescribed or permitted by the applicable workflow; that calling instruction supplies authorization. Preserve its scope, role boundaries, permissions, harness constraints, and user preferences. This skill does not authorize persistent configuration changes. Retain environment-supplied settings where selection is unavailable, without claiming control over them.
+Use this skill to configure delegation authorized by a calling workflow when the active harness exposes supported per-launch model or thinking overrides. Preserve the workflow's scope, role boundaries, permissions, harness constraints, and user preferences. Do not change persistent configuration, and retain environment-supplied settings when controls are unavailable without claiming control over them.
 
-Use supported discovery and activation within applicable permissions before concluding that subagents are unavailable. If delegation is prohibited or no suitable agent can be made available, follow the calling workflow's fallback and disclose the limitation.
+Use supported discovery and activation within applicable permissions when inspecting available agents, models, or thinking levels. If explicit selection is unavailable, retain environment-supplied defaults; follow the calling workflow's fallback if delegation itself is unavailable.
 
 ## Assess the contribution
 
-Assess the assigned contribution, not the surrounding project:
+Evaluate the delegated unit, not the whole project:
 
 - **Complexity:** Interpretation, ambiguity, and judgment required.
 - **Scope:** Interacting concerns that must be understood together, rather than file count.
-- **Impact:** Consequences of error, downstream reliance, correction cost, and how readily verification would catch mistakes.
+- **Impact:** Consequence of error, downstream reliance, correction cost, and how readily verification would catch mistakes.
 
 Gathering references for a consequential decision usually needs less capability than making that decision.
 
 ## Choose supported settings
 
-Before passing a model override, inspect the models currently exposed by the active harness through its supported discovery mechanism. Select from that observed set and use an identifier reported by the harness. Do not infer model identifiers from memory, examples, provider rankings, or another environment. If availability cannot be established, do not guess; retain the environment-supplied model and report that explicit selection was unavailable.
+Before passing a model override, inspect the models exposed by the active harness through its supported discovery mechanism and use a reported identifier; never infer identifiers from memory, examples, or another environment. If availability cannot be established, retain the environment-supplied model and note that explicit selection was unavailable.
 
-From the verified available options, use established user preferences and match capability to the contribution's demands. Use progressively more capable models for greater reasoning demands; reserve exceptional-reasoning options for a concrete need beyond normal high-complexity work.
+From verified options, follow established user preferences and match capability to the contribution's demands, reserving exceptional-reasoning models for concrete needs beyond normal high-complexity work.
 
-Choose thinking separately from model capability. Before passing a thinking override, inspect which levels the active harness reports as supported for the selected model and provider. Do not assume every level exists; when support cannot be established, do not guess or override. Treat **low**, **medium**, **high**, and **xhigh** as a relative scale where available: low suits trivial, fully specified and directly checkable work; medium is the normal starting point; high suits deeper reasoning, interacting concerns, or consequential judgment; and xhigh suits exceptional deliberation demands. Select an appropriate supported point on that scale. Additional deliberation is not automatically a substitute for a more capable model.
+Choose thinking separately from model capability. Before passing a thinking override, inspect which levels the harness reports as supported for the chosen model; if support cannot be established, do not override. Where available, treat **low**, **medium**, **high**, and **xhigh** as a relative scale: low for trivial, fully specified, directly checkable work; medium as the normal starting point; high for deeper reasoning, interacting concerns, or consequential judgment; xhigh for exceptional deliberation. Extra deliberation does not automatically substitute for a more capable model.

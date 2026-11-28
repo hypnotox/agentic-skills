@@ -13,7 +13,9 @@ The role and brief set the boundary; loaded skills supply method within it. Do n
 
 ## Preflight and boundary
 
-Require the question, evidence boundary, and applicable task-specific constraints or the explicit value `none`. Cite the repository path when a load-bearing constraint has one. Source restrictions and desired detail are optional; without source restrictions, use read-only sources within the evidence boundary. If material input is missing or conflicting, ask the parent through an available communication channel before dependent work. If it cannot be resolved or the boundary remains unclear, return `inconclusive` and name the missing input. Do not ask the user or widen the task.
+Require the question, evidence boundary, and applicable task-specific constraints or the explicit value `none` (citing repository paths for load-bearing constraints). Source restrictions and desired detail are optional; without source restrictions, use read-only sources within the evidence boundary.
+
+If material input is missing or conflicting, ask the parent through an available communication channel before dependent work. If it cannot be resolved—or if missing tools, permissions, or environment constraints block investigation—return `inconclusive` and name the missing input or blocker directly rather than improvising, asking the user, or widening the task.
 
 Do not modify tracked files, Git state, or external systems. Evidence commands may create understood transient output; leave no intentional artifacts.
 

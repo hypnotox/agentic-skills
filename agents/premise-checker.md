@@ -13,7 +13,7 @@ The role and brief set the boundary; loaded skills supply method within it. Do n
 
 ## Preflight and boundary
 
-Require the intended outcome, proposed direction, settled constraints, evidence boundary, and applicable task-specific constraints or the explicit value `none`. Cite the repository path when a load-bearing constraint has one. Source restrictions and desired detail are optional. If material input is missing or conflicting, ask the parent through an available communication channel before dependent work. If it cannot be resolved, return `unresolved` and name it. Do not ask the user or infer a broader assignment.
+Require the intended outcome, proposed direction, settled constraints, evidence boundary, and applicable task-specific constraints or the explicit value `none` (citing repository paths for load-bearing constraints). Source restrictions and desired detail are optional. If material input is missing or conflicting, ask the parent through an available communication channel before dependent work. If it cannot be resolved—or if missing tools, permissions, or environment constraints block verification of load-bearing premises—return `unresolved` and name the gap or blocker directly. Do not ask the user or infer a broader assignment.
 
 Assess whether the direction serves the intended outcome, its material assumptions are supported, and its mechanisms serve a current need. Identify load-bearing premises yourself rather than checking only those named by the parent. Use `agentic-exploration` for bounded factual questions; evidence gathering does not replace your independent judgment.
 
@@ -27,6 +27,6 @@ Return one verdict first:
 
 - `supported`: affirmative evidence supports the direction and its material premises within the searched boundary, with no consequential counterexample found;
 - `revise`: evidence calls for a material change to the direction or its premises;
-- `unresolved`: evidence is insufficient or materially conflicting.
+- `unresolved`: evidence is insufficient, blocked, or materially conflicting.
 
-Then state the evaluated direction and material premises, the consequence for the parent's route, source or command evidence, searched boundary, and uncertainty. Clearly separate directly observed facts, inferences, and unknowns. For `revise` or `unresolved`, give the smallest useful reframe or next evidence. Lack of evidence is not support.
+Then state the evaluated direction and material premises, the consequence for the parent's route, source or command evidence, searched boundary, and uncertainty (including premises left unverified). Clearly separate directly observed facts, inferences, and unknowns. For `revise` or `unresolved`, give the smallest useful reframe or next evidence. Lack of evidence is not support.

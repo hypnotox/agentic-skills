@@ -9,18 +9,16 @@ import { parse } from "yaml";
 const root = resolve(import.meta.dirname, "..");
 const exec = promisify(execFile);
 const skillNames = [
-  "agentic-animation",
   "agentic-artifact-design",
   "agentic-brainstorming",
   "agentic-code-design",
+  "agentic-creative-design",
   "agentic-debugging",
   "agentic-exploration",
   "agentic-implementing",
   "agentic-planning",
   "agentic-reviewing",
   "agentic-subagents",
-  "agentic-typography",
-  "agentic-visual-design",
 ] as const;
 const roleNames = {
   "explorer.md": "agentic-explorer",
@@ -30,9 +28,7 @@ const roleNames = {
   "plan-reviewer.md": "agentic-plan-reviewer",
   "instruction-reviewer.md": "agentic-instruction-reviewer",
   "artifact-reviewer.md": "agentic-artifact-reviewer",
-  "visual-design-reviewer.md": "agentic-visual-design-reviewer",
-  "typography-reviewer.md": "agentic-typography-reviewer",
-  "animation-reviewer.md": "agentic-animation-reviewer",
+  "creative-reviewer.md": "agentic-creative-reviewer",
   "retrospective-reviewer.md": "agentic-retrospective-reviewer",
   "implementer.md": "agentic-implementer",
 } as const;
@@ -133,6 +129,7 @@ describe("installable package invariants", () => {
 
     expect(packageManifest.version).toMatch(/^\d+\.\d+\.\d+$/);
     expect(packageManifest.license).toBe("AGPL-3.0-only");
+    expect(packageManifest.omp).toEqual({});
     expect(packageManifest.pi).toEqual({ skills: ["./skills"] });
     expect(packageManifest["pi-subagents"]).toEqual({ agents: ["./agents"] });
     for (const directory of packageManifest["pi-subagents"].agents) {

@@ -5,9 +5,9 @@ description: Orient before substantial fresh, takeover, or widened-scope work, o
 
 # Agentic exploration
 
-Use this skill for substantial orientation or bounded non-defect exploration, including whether a capability, constraint, or approach applies. Keep routine source inspection inside the active workflow. Unknown unexpected behavior belongs to `agentic-debugging`. Independent assessment of a proposed direction belongs to the premise check in `agentic-brainstorming`.
+Use this skill for substantial orientation or bounded non-defect investigation (such as whether a capability, constraint, or approach applies). Keep routine source reads inside the active workflow. Unknown unexpected behavior belongs in `agentic-debugging`; independent assessment of a proposed direction belongs in `agentic-brainstorming`'s premise check.
 
-Safety, permissions, harness constraints, the active task, and applicable repository instructions remain authoritative. Both lanes are evidence-only and non-mutating; this skill does not authorize edits or implementation. Evidence commands may create understood transient output, but leave no intentional artifacts.
+Safety, permissions, harness constraints, explicit requests, and applicable repository instructions remain authoritative; surface material conflicts rather than resolving them silently. Both lanes are evidence-only and non-mutating. Evidence commands may create understood transient output, but leave no intentional artifacts.
 
 ## Orient
 
@@ -16,14 +16,14 @@ Before substantial fresh work, takeover, or widened scope:
 1. Restate the outcome and identify uncertainty that could change the route.
 2. Read applicable repository instructions and inspect relevant status, source, tests, documentation, and dependency contracts.
 3. Separate directly observed facts, inferences, and unknowns.
-4. State constraints, source boundaries, and unresolved blockers.
+4. State constraints, source boundaries, and unresolved blockers (including missing tools, permissions, or environment limits).
 
-Prefer an exact known-source read over broad exploration.
+Prefer direct reads of known sources over broad exploration.
 
 ## Explore
 
-Investigate a bounded non-defect unknown directly, or delegate it to `agentic-explorer` when separate fresh context helps, such as by keeping bulky investigation out of the main context or running independent questions in parallel. This instruction authorizes the coordinating agent to choose delegation without a separate operator request, within the active task, evidence boundary, and applicable permissions. Delegated children do not delegate further. Use `agentic-subagents` for supported activation, model, and thinking settings. Explorer establishes current structure; `agentic-code-design` chooses target structure.
+Investigate a bounded non-defect unknown directly, or delegate it to `agentic-explorer` when fresh context helps (keeping bulky investigation out of the main context or running independent questions in parallel). This instruction authorizes the coordinating agent to delegate without a separate operator request, within the active task, evidence boundary, and permissions. Children do not delegate further. Use supported discovery and activation within applicable permissions before treating delegation as unavailable, and use `agentic-subagents` when the harness exposes per-launch model or thinking overrides. Explorer establishes current structure; `agentic-code-design` chooses target structure.
 
-A fresh child cannot be assumed to know conversation-local context. Supply the question, evidence boundary, and applicable task-specific constraints or the explicit value `none`. Cite the repository path when a load-bearing constraint has one. Source restrictions and desired detail are optional. Treat the explorer's report as claims; before relying on load-bearing claims, check them against their cited evidence in proportion to their consequence.
+A fresh child starts without conversation context or loaded guidance. Supply the question, evidence boundary, any relevant specialized criteria, and applicable task-specific constraints or `none` (citing repository paths for load-bearing constraints). Source restrictions and desired detail are optional. Treat the explorer's report as claims; check load-bearing claims against cited evidence in proportion to their consequence.
 
 Return the answer first, followed by evidence, searched boundary, and uncertainty. Do not silently widen the task.
