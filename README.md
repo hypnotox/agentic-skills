@@ -45,7 +45,8 @@ All harnesses consume the committed files directly—no `npm install`, generatio
 claude plugin marketplace add hypnotox/agentic-skills
 claude plugin install agentic-skills@agentic-skills
 
-# Update
+# Update (refresh the marketplace first, or new commits are missed)
+claude plugin marketplace update agentic-skills
 claude plugin update agentic-skills@agentic-skills
 
 # Local checkout
@@ -70,20 +71,19 @@ To update a cloned checkout, run `git -C ~/.gemini/config/plugins/agentic-skills
 
 ### Codex
 
-Install the skills plugin via Codex's native marketplace ([`plugin.json`](plugin.json) + [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json)) and link [`codex/agents`](codex/agents) for named custom TOML subagents:
+Codex plugins can provide skills but cannot register agents. Install the skills through the native marketplace ([`plugin.json`](plugin.json) + [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json)) and clone the repository into the agents directory, where Codex finds the named [`codex/agents`](codex/agents) TOML subagents but not the skills:
 
 ```bash
 codex plugin marketplace add hypnotox/agentic-skills
 codex plugin add agentic-skills@agentic-skills
+git clone https://github.com/hypnotox/agentic-skills.git "${CODEX_HOME:-$HOME/.codex}/agents/agentic-skills"
 
-# Named custom subagents (link from a local checkout outside ~/.agents/skills)
-ln -s /absolute/path/to/agentic-skills/codex/agents "${CODEX_HOME:-$HOME/.codex}/agents/agentic-skills"
-
-# Update skills plugin
+# Update both together so skills and roles match
 codex plugin marketplace upgrade agentic-skills
+git -C "${CODEX_HOME:-$HOME/.codex}/agents/agentic-skills" pull --ff-only
 ```
 
-Alternatively, clone the repository directly into `~/.agents/skills/agentic-skills` and symlink `$HOME/.agents/skills/agentic-skills/codex/agents` into `${CODEX_HOME:-$HOME/.codex}/agents/agentic-skills` (choose one skills route to avoid duplicate discovery). When launching Codex subagents, explicitly select fresh/no-history context.
+When launching Codex subagents, explicitly select fresh/no-history context.
 
 ### omp (Oh My Pi)
 
@@ -93,7 +93,7 @@ Alternatively, clone the repository directly into `~/.agents/skills/agentic-skil
 omp plugin marketplace add hypnotox/agentic-skills
 omp plugin install agentic-skills@agentic-skills
 
-# Update (upgrade explicitly; catalog entry is versionless)
+# Update (name the plugin; a bare `omp plugin upgrade` skips commits without a version bump)
 omp plugin marketplace update agentic-skills
 omp plugin upgrade agentic-skills@agentic-skills
 
