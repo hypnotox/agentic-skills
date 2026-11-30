@@ -104,16 +104,22 @@ omp --plugin-dir /absolute/path/to/agentic-skills
 
 ### OpenCode
 
-OpenCode discovers skills from `~/.config/opencode/skills/` (or `"skills"` paths in `~/.config/opencode/opencode.json`) and custom subagents from `~/.config/opencode/agents/<id>.md`. Because OpenCode defaults omitted `mode` to `primary` and derives agent IDs from filenames, link [`opencode/agents/*.md`](opencode/agents) directly into `~/.config/opencode/agents/`:
+Install the package as an OpenCode plugin; its entrypoint [`opencode/server.js`](opencode/server.js) registers every skill and every [`opencode/agents/`](opencode/agents) role as a subagent:
 
 ```bash
-repo="/absolute/path/to/agentic-skills"
-mkdir -p ~/.config/opencode/skills ~/.config/opencode/agents
-ln -s "$repo/skills" ~/.config/opencode/skills/agentic-skills
-ln -s "$repo"/opencode/agents/*.md ~/.config/opencode/agents/
+opencode plugin add git+https://github.com/hypnotox/agentic-skills.git
+
+# Update to the latest commit (needs no version bump)
+opencode plugin update git+https://github.com/hypnotox/agentic-skills.git
+
+# Local checkout: instead add its path to "plugins" in ~/.config/opencode/opencode.json,
+# and run `opencode reload` after changes
+#   "plugins": ["/absolute/path/to/agentic-skills"]
 ```
 
-Reload or restart OpenCode (`opencode reload` / `opencode debug agents`). For project-only use, target `.opencode/skills/agentic-skills` and `.opencode/agents/`.
+Name the target when updating. The first time the background service sees the current directory, including after a restart, it has not loaded the plugin yet: the named form then fails with "Plugin is not configured" and works when repeated after a moment, while a bare `opencode plugin update` wrongly reports "No plugin updates available". Repeating `plugin add`, with or without `plugin remove` first, keeps the installed commit.
+
+Your own skills and agents with the same IDs, such as links from a local checkout, take precedence over the plugin's, and each appears once. Remove such links to get the plugin's versions.
 
 ## Development
 

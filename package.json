@@ -9,6 +9,9 @@
     "url": "git+https://github.com/hypnotox/agentic-skills.git"
   },
   "type": "module",
+  "exports": {
+    "./server": "./opencode/server.js"
+  },
   "files": [
     ".agents/plugins",
     ".claude-plugin",
@@ -16,6 +19,7 @@
     "agents",
     "codex/agents",
     "opencode/agents",
+    "opencode/server.js",
     "skills",
     "LICENSE",
     "NOTICE",
@@ -27,7 +31,7 @@
     "antigravity-plugin",
     "codex-plugin",
     "omp-plugin",
-    "opencode"
+    "opencode-plugin"
   ],
   "scripts": {
     "generate": "node scripts/generate-agents.ts",

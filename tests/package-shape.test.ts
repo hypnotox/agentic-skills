@@ -1,5 +1,6 @@
 import { execFile } from "node:child_process";
-import { access, readFile, readdir } from "node:fs/promises";
+import { access, mkdir, mkdtemp, readFile, readdir, realpath, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
 import { parse as parseToml } from "smol-toml";
@@ -114,14 +115,14 @@ describe("installable package invariants", () => {
 
     expect(claude).toBe("@AGENTS.md\n");
     expect([...packageManifest.files].sort()).toEqual(
-      [".agents/plugins", ".claude-plugin", "plugin.json", "agents", "codex/agents", "opencode/agents", "skills", "LICENSE", "NOTICE", "README.md"].sort(),
+      [".agents/plugins", ".claude-plugin", "plugin.json", "agents", "codex/agents", "opencode/agents", "opencode/server.js", "skills", "LICENSE", "NOTICE", "README.md"].sort(),
     );
     expect(packageManifest.files).not.toContain("AGENTS.md");
     expect(packageManifest.files).not.toContain("CLAUDE.md");
     expect(packageManifest.files).not.toContain("templates");
     expect(packageManifest.files).not.toContain("scripts");
 
-    for (const hook of ["preinstall", "install", "postinstall", "prepublish", "prepare", "prepack", "postpack"]) {
+    for (const hook of ["build", "preinstall", "install", "postinstall", "prepublish", "prepare", "prepack", "postpack"]) {
       expect(packageManifest.scripts).not.toHaveProperty(hook);
     }
   });
@@ -175,13 +176,49 @@ describe("installable package invariants", () => {
     const [{ files }] = JSON.parse(stdout) as [{ files: { path: string }[] }];
     const paths = files.map(({ path }) => path);
     for (const path of [
-      "plugin.json", ".agents/plugins/marketplace.json", ".claude-plugin/plugin.json",
+      "plugin.json", ".agents/plugins/marketplace.json", ".claude-plugin/plugin.json", "opencode/server.js",
       ...skillNames.map((name) => `skills/${name}/SKILL.md`),
       ...Object.keys(roleNames).map((name) => `agents/${name}`),
       ...Object.values(roleNames).map((name) => `codex/agents/${name}.toml`),
       ...Object.values(roleNames).map((name) => `opencode/agents/${name}.md`),
     ]) expect(paths).toContain(path);
     expect(paths.some((path) => /^(scripts|templates|tests|node_modules)\//.test(path))).toBe(false);
+  });
+
+  // OpenCode installs the package under node_modules and reaches the module only through the export.
+  test("registers every packed skill and role through the OpenCode server entrypoint", async () => {
+    const scratch = await realpath(await mkdtemp(join(tmpdir(), "agentic-skills-")));
+    try {
+      const { stdout } = await exec("npm", ["pack", "--json", "--pack-destination", scratch], { cwd: root });
+      const [{ filename }] = JSON.parse(stdout) as [{ filename: string }];
+      const installed = join(scratch, "node_modules", "agentic-skills");
+      await mkdir(installed, { recursive: true });
+      await exec("tar", ["-xzf", join(scratch, filename), "-C", installed, "--strip-components=1"]);
+      const probe = `
+        const plugin = (await import("agentic-skills/server")).default;
+        const skills = [], agents = {};
+        await plugin.setup({
+          skill: { transform: async (change) => change({ add: (skill) => skills.push(skill) }) },
+          agent: { transform: async (change) => change({ update: (id, edit) => edit(agents[id] = { mode: "primary", hidden: false }) }) },
+        });
+        console.log(JSON.stringify({ id: plugin.id, skills, agents }));`;
+      const registered = JSON.parse(
+        (await exec(process.execPath, ["--input-type=module", "-e", probe], { cwd: scratch })).stdout,
+      );
+
+      const skills = await Promise.all(skillNames.map(async (name) => {
+        const path = join(installed, "skills", name, "SKILL.md");
+        const { metadata, body } = parseDocument(await readFile(path, "utf8"));
+        return { id: name, name: metadata.name, description: metadata.description, path, content: body };
+      }));
+      const agents = Object.fromEntries(await Promise.all(Object.values(roleNames).map(async (name) => {
+        const { metadata, body } = parseDocument(await readFile(join(installed, `opencode/agents/${name}.md`), "utf8"));
+        return [name, { ...metadata, hidden: false, system: body }];
+      })));
+      expect(registered).toEqual({ id: "agentic-skills", skills, agents });
+    } finally {
+      await rm(scratch, { recursive: true, force: true });
+    }
   });
 
   test("uses always-current development sources and creates no lockfile", async () => {
