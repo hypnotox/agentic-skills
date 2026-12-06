@@ -14,6 +14,7 @@ Safety, permissions, harness constraints, explicit requests, and applicable repo
 Other skills' review checkpoints cite this trigger; each checkpoint names its reviewer, scope, and timing. New independent review is warranted when the work under assessment involves any of:
 
 - several viable designs or approaches, where neither the request nor an established convention settles the choice and it would materially change the result;
+- a non-routine change whose structural breadth or complexity could hide defects or a materially simpler model—such as spanning multiple owners or seams, introducing new abstractions or stateful coordination, or combining several moving parts;
 - a change to a public contract or compatibility, such as an interface, format, command, or behavior relied on outside the change;
 - a step that is hard to reverse, such as a data migration, deletion, or publication;
 - guidance that changes how agents behave, such as skills, role prompts, or repository instructions;
