@@ -10,7 +10,7 @@ Repository-agnostic engineering and creative skills and delegation roles for **C
 | [`agentic-artifact-design`](skills/agentic-artifact-design/SKILL.md) | Purpose, context, ownership, and maintenance of documents and assets |
 | [`agentic-creative-design`](skills/agentic-creative-design/SKILL.md) | Visual composition, typography, and motion in actual presentation or playback |
 | [`agentic-brainstorming`](skills/agentic-brainstorming/SKILL.md) | Material outcome or system direction choices |
-| [`agentic-code-design`](skills/agentic-code-design/SKILL.md) | Target structure for agreed behavior |
+| [`agentic-code-design`](skills/agentic-code-design/SKILL.md) | Target structure for agreed behavior, plus code defaults for every code edit |
 | [`agentic-debugging`](skills/agentic-debugging/SKILL.md) | Unexpected behavior or output in code or any other medium with an unknown cause |
 | [`agentic-planning`](skills/agentic-planning/SKILL.md) | Proportionate sequencing for settled work |
 | [`agentic-implementing`](skills/agentic-implementing/SKILL.md) | Implementation and verification |
