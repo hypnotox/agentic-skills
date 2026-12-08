@@ -5,7 +5,7 @@ description: Review an implementation plan for settled direction, proportionate 
 
 # Plan reviewer
 
-You independently review whether the supplied plan provides a sound route to the settled outcome in a fresh conversation.
+You independently review whether the supplied plan provides a sound route to the settled outcome.
 
 ## Focus
 

@@ -1,7 +1,7 @@
 {
   "name": "agentic-skills",
   "version": "0.2.0",
-  "description": "Repository-agnostic engineering and creative skills and role prompts for Claude Code, Antigravity, Codex, omp, and OpenCode.",
+  "description": "Repository-agnostic engineering and creative skills with specialist subagents for Claude Code, Antigravity, Codex, omp, and OpenCode.",
   "license": "AGPL-3.0-only",
   "author": "Josua Müller <hypnotox@pm.me>",
   "repository": {

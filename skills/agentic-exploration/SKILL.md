@@ -22,8 +22,8 @@ Prefer direct reads of known sources over broad exploration.
 
 ## Explore
 
-Investigate a bounded non-defect unknown directly, or delegate it to `agentic-explorer` when fresh context helps (keeping bulky investigation out of the main context or running independent questions in parallel). This instruction authorizes the coordinating agent to delegate without a separate operator request, within the active task, evidence boundary, and permissions. Children do not delegate further. Explorer establishes current structure; `agentic-code-design` chooses target structure.
+Investigate a bounded non-defect unknown directly, or delegate it to `agentic-explorer` when fresh context helps, such as for bulky or parallel investigation. The coordinating agent may delegate without a separate operator request, within the active task, evidence boundary, and permissions. Explorer establishes current structure; `agentic-code-design` chooses target structure.
 
-A fresh child starts without conversation context or loaded guidance. Supply the question, evidence boundary, any relevant specialized criteria, and applicable task-specific constraints or `none` (citing repository paths for load-bearing constraints). Source restrictions and desired detail are optional. Treat the explorer's report as claims; check load-bearing claims against cited evidence in proportion to their consequence.
+A fresh child starts without conversation context or loaded guidance. Supply the question, evidence boundary, any relevant specialized criteria, and applicable task-specific constraints or `none`, citing repository paths for load-bearing constraints; source restrictions and desired detail are optional. Treat the report as claims, and check load-bearing claims against cited evidence in proportion to their consequence.
 
 Return the answer first, followed by evidence, searched boundary, and uncertainty. Do not silently widen the task.

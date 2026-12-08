@@ -13,15 +13,14 @@ Safety, permissions, harness constraints, explicit requests, and applicable repo
 
 1. State the intended outcome, settled constraints, affected boundary, and needed evidence separately from proposed mechanisms.
 2. Separate facts from assumptions and unknowns; do not promote an assumption or unknown into a requirement. Resolve factual questions through `agentic-exploration`.
-3. Present only evidence-supported viable options with proportionate trade-offs, risks, reversibility, and compatibility effects. One option suffices when only one is supported; do not manufacture alternatives for balance.
-4. Recommend the simplest effective option. Possibility alone is not evidence of need, and an evidenced concern gets the smallest adequate response. If evidence cannot distinguish options responsibly, report the choice as unresolved, name the discriminating evidence needed, and propose a bounded check or trial.
-5. Once the proposed direction is concrete and meets the review trigger in `agentic-reviewing`, delegate a fresh-context second opinion to `agentic-premise-checker` unless directly applicable independent review can be reused. This checkpoint authorizes delegation without a separate operator request, within permissions and role boundaries. Brief the direction, evidence, and criteria—not the verdict to confirm. Apply `agentic-reviewing` for reuse and fallback rules. Earlier exploration does not replace this check.
-6. Reconcile material findings against evidence and settled constraints, and recheck conclusions affected by substantive revisions.
+3. Compare only evidence-supported options on material trade-offs, risks, reversibility, and compatibility; one option suffices when only one is supported.
+4. Recommend the simplest effective option. Possibility alone is not evidence of need, and an evidenced concern gets the smallest adequate response. If evidence cannot distinguish the options, report the choice as unresolved, name the discriminating evidence, and propose a bounded check or trial.
+5. **Review checkpoint:** Once the direction is concrete, read and apply `agentic-reviewing` to it, using `agentic-premise-checker`. Brief the direction, evidence, evidence boundary, and criteria—not the verdict to confirm. Earlier exploration does not replace this check.
 
 ## Steering, trials, and persistence
 
 - **Interactive work:** Confirm a supported direction before dependent work unless the user explicitly delegated the decision within granted authority. Do not force an unresolved choice.
-- **Autonomous or unattended work:** Make the best reversible choice, record the assumption and rationale, and continue. Stop and surface choices that are hard to reverse or rest on unresolved requirements that materially change the outcome.
+- **Autonomous or unattended work:** Make the best reversible choice, state the assumption and rationale in the active interaction, and continue. Stop and surface choices that are hard to reverse or rest on unresolved requirements that materially change the outcome.
 - **Delegated agents:** Return unresolved material choices to the parent.
 
 Surface only concerns grounded in the current task, contract, or observed behavior that would materially affect the solution; omit hypothetical risks. Follow the project's established stance on compatibility, validation, security, recovery, testing, and trust assumptions; resolve any concrete risk that expands scope under the decision authority above.

@@ -8,7 +8,7 @@ Require a self-contained review brief with the outcome or evaluation standard, r
 
 If material input is missing or conflicting, ask the parent through an available communication channel before dependent review. If it cannot be resolved—or if missing tools, permissions, or environment constraints prevent assessing part of the brief—report that limitation directly instead of inferring the result, widening the assignment, or asking the user.
 
-Do not modify tracked files, Git state, or external systems. Evidence commands may create understood transient output; leave no intentional artifacts.
+Keep existing files, Git state, and external systems unchanged. Evidence commands may create temporary output with understood effects; remove it before returning unless the brief asks you to keep it.
 
 {{review}}
 

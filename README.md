@@ -1,6 +1,118 @@
 # agentic-skills
 
-Repository-agnostic engineering and creative skills and delegation roles for **Claude Code**, **Antigravity**, **Codex**, **omp**, and **OpenCode**. All harnesses share the same [`skills/`](skills) Markdown; Claude Code, Antigravity, and omp consume [`agents/`](agents) natively, while Codex uses committed [`codex/agents/`](codex/agents) TOML files and OpenCode uses committed [`opencode/agents/`](opencode/agents) Markdown subagents.
+Repository-agnostic engineering and creative skills and delegation roles for **Claude Code**, **Antigravity**, **Codex**, **omp**, and **OpenCode**. Every harness uses the committed files directly, with no `npm install`, generation, or build step.
+
+## Installation
+
+### Claude Code
+
+```bash
+claude plugin marketplace add hypnotox/agentic-skills
+claude plugin install agentic-skills@agentic-skills
+```
+
+To update, refresh the marketplace first, or new commits are missed:
+
+```bash
+claude plugin marketplace update agentic-skills
+claude plugin update agentic-skills@agentic-skills
+```
+
+To run from a local checkout:
+
+```bash
+claude --plugin-dir /absolute/path/to/agentic-skills
+```
+
+Role names are prefixed with `agentic-skills:`, for example `agentic-skills:agentic-implementation-reviewer`. `.claude-plugin/` omits `version` so that updates track Git commits.
+
+### Antigravity
+
+Antigravity loads [`plugin.json`](plugin.json) (Agent Plugins 1.0.0) natively and registers both [`skills/`](skills) and [`agents/`](agents). Install from a local checkout, and reinstall to update:
+
+```bash
+agy plugin install /absolute/path/to/agentic-skills
+```
+
+Or clone into the global plugins directory:
+
+```bash
+git clone https://github.com/hypnotox/agentic-skills.git ~/.gemini/config/plugins/agentic-skills
+```
+
+To update the clone:
+
+```bash
+git -C ~/.gemini/config/plugins/agentic-skills pull --ff-only
+```
+
+### Codex
+
+Codex plugins can provide skills but cannot register agents, so install both parts.
+
+Skills, through the native marketplace ([`plugin.json`](plugin.json) and [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json)):
+
+```bash
+codex plugin marketplace add hypnotox/agentic-skills
+codex plugin add agentic-skills@agentic-skills
+```
+
+Subagents, by cloning into the agents directory, where Codex finds the [`codex/agents/`](codex/agents) TOML roles:
+
+```bash
+git clone https://github.com/hypnotox/agentic-skills.git "${CODEX_HOME:-$HOME/.codex}/agents/agentic-skills"
+```
+
+To update, update both together so skills and roles match:
+
+```bash
+codex plugin marketplace upgrade agentic-skills
+git -C "${CODEX_HOME:-$HOME/.codex}/agents/agentic-skills" pull --ff-only
+```
+
+When launching Codex subagents, select fresh, no-history context.
+
+### omp (Oh My Pi)
+
+`omp` reuses the Claude Code marketplace catalog and discovers [`skills/`](skills) and [`agents/`](agents) natively. Roles use unprefixed names, such as `agentic-implementation-reviewer`.
+
+```bash
+omp plugin marketplace add hypnotox/agentic-skills
+omp plugin install agentic-skills@agentic-skills
+```
+
+To update, name the plugin; a bare `omp plugin upgrade` skips commits without a version bump:
+
+```bash
+omp plugin marketplace update agentic-skills
+omp plugin upgrade agentic-skills@agentic-skills
+```
+
+To run from a local checkout, or link it persistently:
+
+```bash
+omp --plugin-dir /absolute/path/to/agentic-skills
+omp plugin link /absolute/path/to/agentic-skills
+```
+
+### OpenCode
+
+Requires OpenCode 2. The plugin entrypoint [`opencode/server.js`](opencode/server.js) registers every skill and every [`opencode/agents/`](opencode/agents) role as a subagent.
+
+```bash
+opencode plugin add git+https://github.com/hypnotox/agentic-skills.git
+```
+
+To update to the latest commit, which needs no version bump:
+
+```bash
+opencode plugin update git+https://github.com/hypnotox/agentic-skills.git
+```
+
+- Name the target when updating: a bare `opencode plugin update` wrongly reports "No plugin updates available". Repeating `plugin add`, with or without `plugin remove` first, keeps the installed commit.
+- The first named update in a directory, including after a restart, can fail with "Plugin is not configured" because the background service has not loaded the plugin yet. Repeat the command after a moment.
+- For a local checkout, add its path to `"plugins"` in `~/.config/opencode/opencode.json`, for example `"plugins": ["/absolute/path/to/agentic-skills"]`, and run `opencode reload` after changes.
+- Your own skills and agents with the same IDs, such as links from a local checkout, take precedence over the plugin's. Remove them to get the plugin's versions.
 
 ## Skills
 
@@ -14,13 +126,11 @@ Repository-agnostic engineering and creative skills and delegation roles for **C
 | [`agentic-debugging`](skills/agentic-debugging/SKILL.md) | Unexpected behavior or output in code or any other medium with an unknown cause |
 | [`agentic-planning`](skills/agentic-planning/SKILL.md) | Proportionate sequencing for settled work |
 | [`agentic-implementing`](skills/agentic-implementing/SKILL.md) | Implementation and verification |
-| [`agentic-reviewing`](skills/agentic-reviewing/SKILL.md) | When independent review is warranted, shared review method, specialist selection, and follow-up routing |
-
-Brainstorming, code design, planning, implementation, artifact design, and creative design own their review checkpoints; [`agentic-reviewing`](skills/agentic-reviewing/SKILL.md) owns the shared review trigger, method, reuse rules, specialist selection, and follow-up routing. Applicable workflow instructions authorize the coordinating agent to delegate required reviews and optional exploration or implementation within task scope, permissions, and child-role boundaries without a separate operator request.
+| [`agentic-reviewing`](skills/agentic-reviewing/SKILL.md) | When independent review is required, shared review method, reviewer selection, and follow-up routing |
 
 ## Delegated roles
 
-Start each child in a fresh conversation, without inheriting the parent transcript or its loaded guidance. Supply a self-contained brief with the outcome, task boundary, relevant settled decisions, and any specialized criteria the child needs (write `none` explicitly when no task-specific constraints apply). Role and brief boundaries outrank loaded skills. Explorer, premise-checker, and all reviewers are report-only by prompt contract; harness permissions remain authoritative.
+Each role runs in a fresh conversation and knows only its role text and brief, so the brief must be self-contained; write `none` when no task-specific constraints apply. Explorer, premise checker, and all reviewers are report-only.
 
 | Role | Required brief |
 |---|---|
@@ -35,102 +145,18 @@ Start each child in a fresh conversation, without inheriting the parent transcri
 | [`agentic-creative-reviewer`](agents/creative-reviewer.md) | review brief |
 | [`agentic-retrospective-reviewer`](agents/retrospective-reviewer.md) | review brief; available work history, with gaps identified |
 
-## Installation
-
-All harnesses consume the committed files directly—no `npm install`, generation, or build step is required.
-
-### Claude Code
-
-```bash
-claude plugin marketplace add hypnotox/agentic-skills
-claude plugin install agentic-skills@agentic-skills
-
-# Update (refresh the marketplace first, or new commits are missed)
-claude plugin marketplace update agentic-skills
-claude plugin update agentic-skills@agentic-skills
-
-# Local checkout
-claude --plugin-dir /absolute/path/to/agentic-skills
-```
-
-`.claude-plugin/` intentionally omits `version` so Claude Code tracks Git commits. Role names are prefixed with `agentic-skills:` (for example `agentic-skills:agentic-implementation-reviewer`).
-
-### Antigravity
-
-Antigravity discovers [`plugin.json`](plugin.json), [`skills/`](skills), and [`agents/`](agents) natively:
-
-```bash
-# Local checkout
-agy plugin install /absolute/path/to/agentic-skills
-
-# Or clone directly into global plugins
-git clone https://github.com/hypnotox/agentic-skills.git ~/.gemini/config/plugins/agentic-skills
-```
-
-To update a cloned checkout, run `git -C ~/.gemini/config/plugins/agentic-skills pull --ff-only` (or reinstall from your local checkout). Note: [`plugin.json`](plugin.json) targets Agent Plugins 1.0.0; when Antigravity loads it as a native plugin, both skills and agents are registered.
-
-### Codex
-
-Codex plugins can provide skills but cannot register agents. Install the skills through the native marketplace ([`plugin.json`](plugin.json) + [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json)) and clone the repository into the agents directory, where Codex finds the named [`codex/agents`](codex/agents) TOML subagents but not the skills:
-
-```bash
-codex plugin marketplace add hypnotox/agentic-skills
-codex plugin add agentic-skills@agentic-skills
-git clone https://github.com/hypnotox/agentic-skills.git "${CODEX_HOME:-$HOME/.codex}/agents/agentic-skills"
-
-# Update both together so skills and roles match
-codex plugin marketplace upgrade agentic-skills
-git -C "${CODEX_HOME:-$HOME/.codex}/agents/agentic-skills" pull --ff-only
-```
-
-When launching Codex subagents, explicitly select fresh/no-history context.
-
-### omp (Oh My Pi)
-
-`omp` reuses the Claude-compatible marketplace catalog and discovers [`skills/`](skills) and [`agents/`](agents) natively (roles use unprefixed names such as `agentic-implementation-reviewer`):
-
-```bash
-omp plugin marketplace add hypnotox/agentic-skills
-omp plugin install agentic-skills@agentic-skills
-
-# Update (name the plugin; a bare `omp plugin upgrade` skips commits without a version bump)
-omp plugin marketplace update agentic-skills
-omp plugin upgrade agentic-skills@agentic-skills
-
-# Local checkout
-omp --plugin-dir /absolute/path/to/agentic-skills
-# or persistent link: omp plugin link /absolute/path/to/agentic-skills
-```
-
-### OpenCode
-
-Install the package as an OpenCode plugin; its entrypoint [`opencode/server.js`](opencode/server.js) registers every skill and every [`opencode/agents/`](opencode/agents) role as a subagent:
-
-```bash
-opencode plugin add git+https://github.com/hypnotox/agentic-skills.git
-
-# Update to the latest commit (needs no version bump)
-opencode plugin update git+https://github.com/hypnotox/agentic-skills.git
-
-# Local checkout: instead add its path to "plugins" in ~/.config/opencode/opencode.json,
-# and run `opencode reload` after changes
-#   "plugins": ["/absolute/path/to/agentic-skills"]
-```
-
-Name the target when updating. The first time the background service sees the current directory, including after a restart, it has not loaded the plugin yet: the named form then fails with "Plugin is not configured" and works when repeated after a moment, while a bare `opencode plugin update` wrongly reports "No plugin updates available". Repeating `plugin add`, with or without `plugin remove` first, keeps the installed commit.
-
-Your own skills and agents with the same IDs, such as links from a local checkout, take precedence over the plugin's, and each appears once. Remove such links to get the plugin's versions.
+A review brief is defined in [`agentic-reviewing`](skills/agentic-reviewing/SKILL.md#establish-the-review-brief).
 
 ## Development
 
-The reviewer Markdown files in [`agents/`](agents), all TOML files in [`codex/agents/`](codex/agents), and all OpenCode subagents in [`opencode/agents/`](opencode/agents) are generated by [`scripts/generate-agents.ts`](scripts/generate-agents.ts) from:
+Work from a Git checkout of [the repository](https://github.com/hypnotox/agentic-skills); the npm package omits the sources below. `npm run check` needs current Node.js and npm, plus the `claude` and `agy` CLIs.
 
-- [`templates/reviewers/template.md`](templates/reviewers/template.md) (shared reviewer boundary and 4 composition slots: `introduction`, `review`, `focus`, `report`),
-- [`templates/reviewers/roles/`](templates/reviewers/roles) (each reviewer's frontmatter, intro, and `## Focus`),
-- [`skills/agentic-reviewing/SKILL.md`](skills/agentic-reviewing/SKILL.md) (`## Review` and `## Report`; selection, delegation, and follow-up routing stay in the skill), and
-- handwritten roles in [`agents/`](agents) (`explorer.md`, `premise-checker.md`, `implementer.md`).
+Generated files, from [`scripts/generate-agents.ts`](https://github.com/hypnotox/agentic-skills/blob/main/scripts/generate-agents.ts):
 
-After editing sources, regenerate and run all checks (requires current Node, npm, Claude Code, and Antigravity CLI):
+- the reviewer Markdown files in `agents/`, from [`templates/reviewers/`](https://github.com/hypnotox/agentic-skills/tree/main/templates/reviewers) and the `## Review` and `## Report` sections of [`agentic-reviewing`](skills/agentic-reviewing/SKILL.md);
+- all TOML roles in `codex/agents/` and OpenCode subagents in `opencode/agents/`, from the Markdown roles in `agents/`.
+
+The other roles in `agents/` (`explorer.md`, `premise-checker.md`, `implementer.md`) are handwritten. After editing any source, regenerate and run all checks:
 
 ```bash
 npm install

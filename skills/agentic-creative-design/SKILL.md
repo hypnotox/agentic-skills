@@ -16,7 +16,7 @@ Route material changes to outcome, scope, compatibility, safety, user-visible be
 1. Establish what the work should communicate, evoke, or invite the viewer to notice, along with the audience, carrier or surroundings, owner, expected lifetime, required format, intended speed or states, and real constraints. Reuse established context; surface missing input only when it would materially alter the work.
 2. Inspect relevant references and distinguish defining qualities from interpretations and deliberate departures. Let agreed intent govern clarity, ambiguity, abstraction, distortion, and stylization; realism and physical plausibility are requirements only when the brief calls for them.
 3. Settle silhouettes, major masses, proportions, hierarchy, key poses, timing, and transitions through proportionate rough passes—such as thumbnails, blockouts, color studies, layout specimens, or rough motion passes—before investing in detail or polish.
-4. Iterate through rough passes internally when direction is settled. In interactive work, pause to align on rough passes when visual direction, composition, or motion feel remains open. In autonomous or unattended work, make the best reversible choice, record the assumption and rationale, and continue; stop and surface choices that are hard to reverse or rest on unresolved requirements that materially change the outcome.
+4. Iterate through rough passes internally when direction is settled. In interactive work, pause to align on rough passes when visual direction, composition, or motion feel remains open. In autonomous or unattended work, make the best reversible choice, state the assumption and rationale in the active interaction, and continue; stop and surface choices that are hard to reverse or rest on unresolved requirements that materially change the outcome.
 
 ## Visual composition, form, and color
 
@@ -46,10 +46,13 @@ Apply when movement over time matters:
 
 ## Inspect, review, and report
 
-Inspect the delivered output at actual presentation scale, viewpoints, lighting, reading distance, and surroundings, including relevant states. For dynamic text, check representative lengths, values, and states for clipping, overflow, broken wrapping, and lost emphasis. For animation, watch continuous playback at the intended speed across relevant cycles, transitions, and interruptions.
+Inspect the delivered output at actual presentation scale, viewpoints, lighting, reading distance, and surroundings, including relevant states:
 
-Isolated previews, readable specimens, stills, slow playback, correct production settings, and quantitative checks can diagnose issues or protect constraints, but do not establish composition, legibility, timing, or continuity. Leave any quality that was not directly inspected or viewed explicitly unassessed. Surface missing tools, permissions, or environment constraints directly rather than improvising around them or weakening the goal.
+- **Dynamic text:** Check representative lengths, values, and states for clipping, overflow, broken wrapping, and lost emphasis.
+- **Animation:** Watch continuous playback at the intended speed across relevant cycles, transitions, and interruptions.
 
-Before delivery, when the result meets the review trigger in `agentic-reviewing`, delegate a fresh-context assessment to `agentic-creative-reviewer` unless directly applicable independent review can be reused. This checkpoint authorizes the coordinating agent to delegate without a separate operator request, within applicable permissions and role boundaries. Apply `agentic-reviewing` for brief, reuse, specialist splitting (for example, separate visual and playback passes when distinct judgment warrants them), and fallback rules. Include shared artifact questions (purpose, consumer, context, ownership, lifecycle) in this review rather than stacking a separate artifact review. Reconcile material findings and reinspect affected output or playback. The parent owns independent review; delegated children return their work without a separate review cycle.
+Isolated previews, readable specimens, stills, slow playback, production settings, and quantitative checks can diagnose issues or protect constraints, but do not establish composition, legibility, timing, or continuity. Leave any quality not directly inspected or viewed explicitly unassessed. Surface missing tools, permissions, or environment constraints directly rather than improvising around them or weakening the goal.
+
+**Review checkpoint:** Before delivery, read and apply `agentic-reviewing` to the delivered output, using `agentic-creative-reviewer`. Include shared artifact questions (purpose, consumer, context, ownership, lifecycle) in this review rather than stacking a separate artifact review, and reinspect affected output or playback after revisions. The parent owns independent review; delegated children return their work without a separate review cycle.
 
 Report the delivered result, actual inspection or playback and review evidence, intentional departures, and any qualities left unassessed or blocked.
