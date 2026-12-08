@@ -7,7 +7,7 @@ Repository-agnostic engineering and creative skills and delegation roles for **C
 | Skill | Focus |
 |---|---|
 | [`agentic-exploration`](skills/agentic-exploration/SKILL.md) | Orientation and bounded factual exploration |
-| [`agentic-artifact-design`](skills/agentic-artifact-design/SKILL.md) | Purpose, context, ownership, and maintenance of documents and assets |
+| [`agentic-artifact-design`](skills/agentic-artifact-design/SKILL.md) | Purpose, form, and ownership of documents, agent guidance, and assets, plus defaults for every document and behavior-changing guidance edit |
 | [`agentic-creative-design`](skills/agentic-creative-design/SKILL.md) | Visual composition, typography, and motion in actual presentation or playback |
 | [`agentic-brainstorming`](skills/agentic-brainstorming/SKILL.md) | Material outcome or system direction choices |
 | [`agentic-code-design`](skills/agentic-code-design/SKILL.md) | Target structure for agreed behavior, plus code defaults for every code edit |
