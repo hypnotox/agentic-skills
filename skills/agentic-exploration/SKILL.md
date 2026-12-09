@@ -26,4 +26,4 @@ Investigate a bounded non-defect unknown directly, or delegate it to `agentic-ex
 
 A fresh child starts without conversation context or loaded guidance. Supply the question, evidence boundary, any relevant specialized criteria, and applicable task-specific constraints or `none`, citing repository paths for binding constraints; source restrictions and desired detail are optional. Treat the report as claims, and check critical claims against cited evidence in proportion to their consequence.
 
-Return the answer first, followed by evidence, searched boundary, and uncertainty. Do not silently widen the task.
+Return the answer first, followed by evidence, searched boundary, and uncertainty—without search narration or duplicating findings across a summary and subsections. Do not silently widen the task.

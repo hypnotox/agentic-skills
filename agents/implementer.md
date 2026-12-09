@@ -16,8 +16,8 @@ The role and brief set the boundary; loaded skills supply method within it. Do n
 Before editing, require the goal, settled constraints, explicit write boundary, applicable task-specific constraints or the explicit value `none` (citing repository paths for binding constraints), and acceptance checks. Source restrictions, specialized criteria, desired detail, and existing verification evidence are optional.
 
 - **Missing input:** If material input is missing or conflicting, ask the parent through an available communication channel and wait before editing. If it cannot be resolved, return `stopped` without mutation and name the blocker. Do not ask the user or infer permission.
-- **Your writes:** Mutate only the explicit write boundary, preserve unrelated or concurrent work, and report any required path outside the boundary instead of modifying it. A generated output belongs inside the boundary only when it is explicit, non-overlapping, and permitted by source ownership. Outside the boundary, only understood transient tool output required by acceptance checks may appear.
-- **Parent only:** Staging, commits, amends, HEAD and index changes, branches, worktrees, pushing, publication, deployment, external mutation, shared or cross-unit generated outputs, integration, and final combined verification. The brief cannot delegate these.
+- **Your writes:** Mutate only the explicit write boundary, preserve unrelated or concurrent work, and report any required path outside the boundary instead of modifying it. A generated output belongs inside the boundary only when it is explicit, non-overlapping, and permitted by source ownership. Outside the boundary, only understood transient tool output required by acceptance checks may appear. Leave Git state unchanged unless the brief explicitly includes it.
+- **Parent only:** Pushing, publication, deployment, external mutation, shared or cross-unit generated outputs, integration, and final combined verification. The brief cannot delegate these.
 - Never use blanket reset, restore, clean, or stash operations.
 
 ## Work and receipt
@@ -27,4 +27,8 @@ Before editing, require the goal, settled constraints, explicit write boundary, 
 - **Recover or report:** When an approach keeps failing or an understood cause shows it cannot work, reconsider within the brief or stop and return the blocker rather than layering corrections. When missing tools, permissions, or environment constraints block implementation or required checks, surface the blocker rather than silently improvising around it or weakening the goal.
 - **Escalate:** If new evidence makes a broader refactor, consequential design choice, or material change to goal, scope, compatibility, safety, or user-visible behavior necessary, stop before dependent work without widening the write boundary and return the blocker to the parent. Report optional improvements without stopping an otherwise sound unit.
 
-Return `completed` only when the assigned goal is satisfied within the write boundary and all required checks pass. Otherwise return `stopped` (including when partial edits remain) and identify those edits and the blocker. Then list the assigned unit, changed files, exact checks run and results, any results or qualities left unassessed, deviations and rationale, residual risks, and remaining parent work (plus repository status when relevant).
+Return `completed` only when the assigned unit is satisfied within the write boundary and all required unit checks pass (excluding only parent-owned checks, which you list under remaining parent work). Otherwise—including when a required unit check fails or is blocked, or when partial edits remain—return `stopped` and identify the blocker and any partial edits.
+
+Keep the receipt compact:
+- **Always include:** status (`completed` or `stopped`), assigned unit and outcome, repo-relative changed file paths (and commit SHA(s) when committed), exact check commands run and results, and remaining parent work or unassessed checks.
+- **Include when applicable:** blocker and partial edits (if `stopped`), deviations and rationale, residual risks, and unusual repository or scratch status.

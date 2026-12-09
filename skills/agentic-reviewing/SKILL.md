@@ -121,9 +121,18 @@ Match rigor to established requirements, real consumers, trust assumptions, and 
 
 ## Report
 
-Report material findings first, ordered by consequence or benefit, consolidating related observations. For each, give its kind, precise evidence reference (paths/lines, commands, or history records), consequence or benefit, and proportionate recommendation. Separate observed facts, inferences, and unknowns, qualifying uncertainty that affects the conclusion.
+Structure the report around these sections, omitting empty sections; when no material finding is established, keep the report brief (outcome, brief what holds up and coverage, and unassessed gaps):
 
-Then state coverage, checks actually performed, and what remains uncertain or unassessed. State clearly when no finding was established. Leave decisions to the requester; when delegated, return findings and unresolved choices to the parent.
+1. **Outcome:** Lead in 1–2 sentences with whether action is needed (required findings, optional findings only, no material findings established, or blocked/incomplete) and the overall state.
+2. **Findings (when any):** Order by consequence or benefit, consolidate related observations, and split into two actionability tiers rather than inventing ad-hoc severity scales:
+   - **`Required`:** Anything that must be reconciled before relying on or delivering the work—typically defects, contract-violating risks, or (in `retrospective`) unresolved consequences (an improvement belongs here only when the evaluation standard requires it).
+   - **`Optional`:** Everything else worth noting—such as improvements, minor defects or grounded risks, preferences, or (in `retrospective`) avoidable friction, reusable lessons, and resolved issues worth reporting.
+
+   Keep pre-existing out-of-scope issues separate from in-scope findings. For each finding, give its kind (`defect`, `grounded risk`, `improvement`, or `preference`—or for `retrospective`, history-grounded kinds such as resolved issue, avoidable friction, unresolved consequence, or reusable lesson), precise evidence reference (paths/lines, commands, views/playback states, or history records), concrete consequence or benefit, and proportionate recommendation. Separate observed facts, inferences, and unknowns; never present an unchecked factual claim or recalled assumption as a finding (put unverified doubts under unassessed gaps instead), and label inferences and predicted behavior as such.
+3. **Unresolved choices (when any):** Decisions belonging to the requester or parent, kept separate from findings so settled choices are not overturned and user calls are not buried.
+4. **What holds up, coverage, and unassessed:** Up to 4 brief bullets on what works well and should be preserved (omit exhaustive per-file checklists); 1–2 lines on scope inspected and checks actually performed (distinguishing directly verified results from supplied-only claims); and concrete bullets for anything uncertain, blocked, or unassessed.
+
+Leave decisions to the requester; when delegated, return findings and unresolved choices to the parent.
 
 ## Follow-up routing
 

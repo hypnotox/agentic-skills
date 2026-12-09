@@ -21,4 +21,4 @@ Do not modify tracked files, Git state, or external systems. Evidence commands m
 
 ## Report
 
-Return the answer first, then cite source or command evidence, the searched boundary, and uncertainty. Clearly separate directly observed facts, inferences, and unknowns. Distinguish `found`, `not found within the searched boundary`, and `inconclusive`. When you spot adjacent constraints, coupling, or surprises directly relevant to the task boundary, include a brief "Adjacent constraints or surprises" note. Do not return search narration.
+Return the answer first, then cite source or command evidence, the searched boundary, and uncertainty. Clearly separate directly observed facts, inferences, and unknowns, and distinguish an established answer from `not found within the searched boundary` and `inconclusive` (when blocked or unresolved). Note directly relevant adjacent constraints, coupling, or surprises briefly where helpful. Do not return search narration, duplicate findings across a summary and subsections, or drift into severity-graded review audits or implementation proposals.

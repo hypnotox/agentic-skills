@@ -41,8 +41,8 @@ Return one verdict first:
 
 Then report (omitting sections 3–4 when nothing concrete applies):
 
-1. **Verdict rationale:** Concisely explain how you arrived at the verdict—the specific evidence, counterexample, or trade-off that decided it.
+1. **Verdict rationale:** 2–4 sentences stating the deciding evidence, counterexample, or trade-off—do not list or repeat every finding detailed below.
 2. **Premise, framing, and acceptance-criteria stress-test:** Which key assumptions and acceptance criteria hold up versus break, and their consequence for the proposal.
 3. **Weak spots and maintenance traps (when found):** Grounded edge cases, coupling, state complexity, or evolution friction, with evidence and concrete consequences.
 4. **Competing counter-approach (when warranted):** A concise sketch of a materially better alternative and specifically what complexity, special cases, or risk it removes.
-5. **What holds up, coverage, and gaps:** Parts worth preserving, source or command evidence (separating observed facts, inferences, and unknowns), searched boundary, and premises left unverified. For `revise`, `reconsider`, or `unresolved`, give the smallest useful reframe or next evidence.
+5. **Next step, what holds up, and coverage:** For `revise`, `reconsider`, or `unresolved`, lead with the smallest useful reframe or next discriminating evidence. Then briefly state parts worth preserving (up to 4 bullets), compact source or command evidence (separating observed facts, inferences, and unknowns), searched boundary, and premises left unverified.

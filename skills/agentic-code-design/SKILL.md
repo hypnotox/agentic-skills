@@ -48,4 +48,4 @@ Base compatibility on real consumers. Migrate consumers and remove obsolete path
 
 ## Return the design
 
-Inline use needs no artifact. For standalone use, return owner, authoritative state, invariants, contracts, dependency direction, enabling-refactor status, migration/deletion shape, and verification seam as applicable, naming unresolved choices outside design authority. Keep in the active interaction unless persistence is requested or required and authorized.
+Inline use needs no artifact. For standalone use, return ownership and authoritative state, key contracts and invariants, dependency direction, enabling-refactor or migration/deletion shape, and verification seam as applicable, naming unresolved choices outside design authority. Keep in the active interaction unless persistence is requested or required and authorized.

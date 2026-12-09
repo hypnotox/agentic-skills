@@ -32,10 +32,10 @@ Keep every idea grounded in the project's real structure and constraints; omit s
 
 ## Report
 
-Structure the report around these sections, omitting any section where nothing concrete applies (and stating why when constraints leave only one clean approach):
+Structure the report around these sections, omitting any section where nothing concrete applies (and stating why when constraints leave only one clean approach). Keep sections concise and avoid repeating points across them:
 
-1. **Framing and goal observations:** Whether the initial framing holds up or a refined goal or angle would serve better, and why.
-2. **Open questions and unknowns:** Specific ambiguities or preference calls worth clarifying before converging.
+1. **Framing and goal observations:** Briefly note whether the initial framing holds up or a refined goal or angle would serve better, and why (keep this tight so candidate directions stay central).
+2. **Open questions (when any):** Specific decision ambiguities or preference calls for the requester to settle before converging.
 3. **Candidate directions and ideas:** Two to three genuinely distinct approaches (when real forks exist), each with its core idea, rough fit to the existing system or sources, and key trade-offs.
-4. **Optional high-leverage adjacent ideas:** Small-effort additions or variations closely tied to the change, with concrete effort versus value.
-5. **Evidence and uncertainty:** Directly observed facts (with file or command references), inferences, searched boundary, and what remains unchecked.
+4. **Optional high-leverage adjacent ideas (when any):** Small-effort additions or variations closely tied to the change, with concrete effort versus value.
+5. **Evidence and unchecked gaps:** Compact directly observed facts (with file or command references), inferences, searched boundary, and factual points left unverified.

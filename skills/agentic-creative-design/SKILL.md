@@ -55,4 +55,4 @@ Isolated previews, readable specimens, stills, slow playback, production setting
 
 **Review checkpoint:** Before delivery, read and apply `agentic-reviewing` to the delivered output, using `agentic-creative-reviewer`. Include shared artifact questions (purpose, consumer, context, ownership, lifecycle) in this review rather than stacking a separate artifact review, and reinspect affected output or playback after revisions. The parent owns independent review; delegated children return their work without a separate review cycle.
 
-Report the delivered result, actual inspection or playback and review evidence, intentional departures, and any qualities left unassessed or blocked.
+Report the delivered result, actual inspection or playback and review evidence, any intentional departures (when applicable), and qualities left unassessed or blocked.
