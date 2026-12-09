@@ -9,14 +9,14 @@ Use this skill for visual design (illustration, graphics, interfaces, 3D work, a
 
 Safety, permissions, harness constraints, explicit requests, and applicable repository instructions remain authoritative; surface material conflicts rather than resolving them silently. This skill supplies method only and grants no mutation, persistence, publication, or deployment authority. Keep studies and output files within the task's authorization.
 
-Route material changes to outcome, scope, compatibility, safety, user-visible behavior, or system direction to `agentic-brainstorming`. Leave code structure and technical implementation to the applicable engineering skills.
+Route material changes to goal, scope, compatibility, safety, user-visible behavior, or system direction to `agentic-brainstorming`. Leave code structure and technical implementation to the applicable engineering skills.
 
 ## Establish intent and rough passes
 
 1. Establish what the work should communicate, evoke, or invite the viewer to notice, along with the audience, carrier or surroundings, owner, expected lifetime, required format, intended speed or states, and real constraints. Reuse established context; surface missing input only when it would materially alter the work.
 2. Inspect relevant references and distinguish defining qualities from interpretations and deliberate departures. Let agreed intent govern clarity, ambiguity, abstraction, distortion, and stylization; realism and physical plausibility are requirements only when the brief calls for them.
 3. Settle silhouettes, major masses, proportions, hierarchy, key poses, timing, and transitions through proportionate rough passes—such as thumbnails, blockouts, color studies, layout specimens, or rough motion passes—before investing in detail or polish.
-4. Iterate through rough passes internally when direction is settled. In interactive work, pause to align on rough passes when visual direction, composition, or motion feel remains open. In autonomous or unattended work, make the best reversible choice, state the assumption and rationale in the active interaction, and continue; stop and surface choices that are hard to reverse or rest on unresolved requirements that materially change the outcome.
+4. Iterate through rough passes internally when direction is settled. In interactive work, pause to align on rough passes when visual direction, composition, or motion feel remains open. In autonomous or unattended work, make the best reversible choice, state the assumption and rationale in the active interaction, and continue; stop and surface choices that are hard to reverse or rest on unresolved requirements that materially change the goal.
 
 ## Visual composition, form, and color
 

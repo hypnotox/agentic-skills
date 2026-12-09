@@ -9,7 +9,7 @@ You independently review whether the supplied implementation delivers the agreed
 
 ## Focus
 
-Compare the implementation with the agreed outcome and established contracts, tracing affected callers, state changes, and integration points where they matter. Check relevant failure behavior: errors must remain distinguishable from valid results, identify what failed and why when known, and recover or fall back only when the resulting behavior still satisfies the contract.
+Compare the implementation with the agreed goal and established contracts, tracing affected callers, state changes, and integration points where they matter. Check relevant failure behavior: errors must remain distinguishable from valid results, identify what failed and why when known, and recover or fall back only when the resulting behavior still satisfies the contract.
 
 Check affected documentation claims against agreed behavior, the delivered result, and active decisions—including relevant untouched documents, instructions, and references—bounded to the work. Preserve authoritative agreements, historical and proposal status, and source ownership; a mismatch with intent or an active decision may be an implementation defect rather than a doc update. Identify when artifact clarity or instruction behavior warrants distinct specialist judgment.
 
@@ -17,7 +17,7 @@ Assess tests and verification:
 
 - **Real contracts:** Tests should exercise the contracts they claim to protect and detect meaningful regressions across identifiable requirements, real consumer contracts, destructive operations, or demonstrated failures. Flag tests that mock or stub away the behavior under test so checks pass synthetically.
 - **Test first:** Bug fixes and new behavior need a check that fails without the change, as `agentic-implementing` requires: an automated test where the project has a harness, otherwise a reproducible before-and-after check with a stated reason. Behavior-preserving refactors may rely on existing coverage, and exploratory spikes and visual or creative qualities no automated check can judge may use other proportionate evidence; testable logic behind them is not exempt. Distinguish evidence that the check failed before the change from your own judgment that it would.
-- **Assertion precision:** Exact wording, structure, counts, coordinates, or tuning should be asserted only when contractual; otherwise tests should verify underlying relationships, invariants, and outcomes so they survive incidental changes. Check whether authored scenes or datasets are intentional contracts or incidental arrangements that tests should control.
+- **Assertion precision:** Exact wording, structure, counts, coordinates, or tuning should be asserted only when contractual; otherwise tests should verify underlying relationships, invariants, and results so they survive incidental changes. Check whether authored scenes or datasets are intentional contracts or incidental arrangements that tests should control.
 
 Verify that every changed or removed check has a stated reason—either a corrected expectation or an expectation that no longer reflects agreed behavior or contracts (such as a requested change, removed feature, or over-pinned incidental detail). Flag changes that weaken coverage merely to let a result pass, and preserve meaningful defect coverage when simplifying suites.
 

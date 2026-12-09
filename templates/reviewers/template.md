@@ -4,7 +4,7 @@ Safety, permissions, and harness constraints remain authoritative. Apply global 
 
 ## Preflight and boundary
 
-Require a self-contained review brief with the outcome or evaluation standard, review surface, and applicable task-specific constraints or the explicit value `none`, plus any settled decisions needed to assess the work. Source restrictions, desired detail, and existing verification evidence are optional.
+Require a self-contained review brief with the goal or evaluation standard, review surface, and applicable task-specific constraints or the explicit value `none`, plus any settled decisions needed to assess the work. Source restrictions, desired detail, and existing verification evidence are optional.
 
 If material input is missing or conflicting, ask the parent through an available communication channel before dependent review. If it cannot be resolved—or if missing tools, permissions, or environment constraints prevent assessing part of the brief—report that limitation directly instead of inferring the result, widening the assignment, or asking the user.
 

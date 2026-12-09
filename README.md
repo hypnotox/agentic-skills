@@ -121,7 +121,7 @@ opencode plugin update git+https://github.com/hypnotox/agentic-skills.git
 | [`agentic-exploration`](skills/agentic-exploration/SKILL.md) | Orientation and bounded factual exploration |
 | [`agentic-artifact-design`](skills/agentic-artifact-design/SKILL.md) | Purpose, form, and ownership of documents, agent guidance, and assets, plus defaults for every document and behavior-changing guidance edit |
 | [`agentic-creative-design`](skills/agentic-creative-design/SKILL.md) | Visual composition, typography, and motion in actual presentation or playback |
-| [`agentic-brainstorming`](skills/agentic-brainstorming/SKILL.md) | Material outcome or system direction choices |
+| [`agentic-brainstorming`](skills/agentic-brainstorming/SKILL.md) | Open-ended brainstorming and material goal or direction choices |
 | [`agentic-code-design`](skills/agentic-code-design/SKILL.md) | Target structure for agreed behavior, plus code defaults for every code edit |
 | [`agentic-debugging`](skills/agentic-debugging/SKILL.md) | Unexpected behavior or output in code or any other medium with an unknown cause |
 | [`agentic-planning`](skills/agentic-planning/SKILL.md) | Proportionate sequencing for settled work |
@@ -130,13 +130,14 @@ opencode plugin update git+https://github.com/hypnotox/agentic-skills.git
 
 ## Delegated roles
 
-Each role runs in a fresh conversation and knows only its role text and brief, so the brief must be self-contained; write `none` when no task-specific constraints apply. Explorer, premise checker, and all reviewers are report-only.
+Each role runs in a fresh conversation and knows only its role text and brief, so the brief must be self-contained; write `none` when no task-specific constraints apply. Explorer, ideator, challenger, and all reviewers are report-only.
 
 | Role | Required brief |
 |---|---|
 | [`agentic-explorer`](agents/explorer.md) | question; evidence boundary; applicable task-specific constraints or `none` |
-| [`agentic-premise-checker`](agents/premise-checker.md) | intended outcome; proposed direction; settled constraints; evidence boundary; applicable task-specific constraints or `none` |
-| [`agentic-implementer`](agents/implementer.md) | outcome; settled constraints; write boundary; applicable task-specific constraints or `none`; acceptance checks |
+| [`agentic-ideator`](agents/ideator.md) | problem or initial goal; known constraints; evidence boundary; applicable task-specific constraints or `none` |
+| [`agentic-challenger`](agents/challenger.md) | goal; proposed direction, design, or decision record; acceptance criteria (if defined); settled constraints; evidence boundary; applicable task-specific constraints or `none` |
+| [`agentic-implementer`](agents/implementer.md) | goal; settled constraints; write boundary; applicable task-specific constraints or `none`; acceptance checks |
 | [`agentic-implementation-reviewer`](agents/implementation-reviewer.md) | review brief |
 | [`agentic-code-design-reviewer`](agents/code-design-reviewer.md) | review brief |
 | [`agentic-plan-reviewer`](agents/plan-reviewer.md) | review brief |
@@ -156,7 +157,7 @@ Generated files, from [`scripts/generate-agents.ts`](https://github.com/hypnotox
 - the reviewer Markdown files in `agents/`, from [`templates/reviewers/`](https://github.com/hypnotox/agentic-skills/tree/main/templates/reviewers) and the `## Review` and `## Report` sections of [`agentic-reviewing`](skills/agentic-reviewing/SKILL.md);
 - all TOML roles in `codex/agents/` and OpenCode subagents in `opencode/agents/`, from the Markdown roles in `agents/`.
 
-The other roles in `agents/` (`explorer.md`, `premise-checker.md`, `implementer.md`) are handwritten. After editing any source, regenerate and run all checks:
+The other roles in `agents/` (`explorer.md`, `ideator.md`, `challenger.md`, `implementer.md`) are handwritten. After editing any source, regenerate and run all checks:
 
 ```bash
 npm install

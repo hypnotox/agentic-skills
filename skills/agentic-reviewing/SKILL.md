@@ -32,14 +32,14 @@ Select the reviewer whose primary question matches the assignment:
 |---|---|
 | `agentic-implementation-reviewer` | Does the implementation deliver the agreed behavior? |
 | `agentic-code-design-reviewer` | Does the solution fit a coherent, understandable model? |
-| `agentic-plan-reviewer` | Is this a sound, proportionate route to the settled outcome? |
+| `agentic-plan-reviewer` | Is this a sound, proportionate route to the agreed goal? |
 | `agentic-instruction-reviewer` | Will the guidance produce the intended behavior? |
 | `agentic-artifact-reviewer` | Can the intended people or systems interpret and use the document or asset correctly? |
 | `agentic-creative-reviewer` | Does the delivered visual, typographic, or animated output achieve its intended experience in actual presentation or playback? |
 | `agentic-retrospective-reviewer` | What significant issues, avoidable friction, and useful lessons does the work history establish? |
-| `agentic-premise-checker` | Does the proposed direction serve the intended outcome on supported premises? |
+| `agentic-challenger` | Do the proposed direction, premises, approach, and acceptance criteria hold up against challenge, or is there a stronger alternative? |
 
-Route decision records to `agentic-premise-checker` (fit to outcome, material assumptions, and grounds for rejecting alternatives). Route specifications to `agentic-artifact-reviewer` with the agreed intent as the evaluation standard (whether the specification makes that intent precise and complete, not only readable).
+Route decision records to `agentic-challenger` (fit to goal, key assumptions, grounds for rejecting alternatives, and overlooked options). Route specifications to `agentic-artifact-reviewer` with the agreed intent as the evaluation standard (whether the specification makes that intent precise and complete, not only readable).
 
 One specialist suffices when one focus covers the task. Add specialists, or separate `agentic-creative-reviewer` passes such as visual presentation and motion playback, only when distinct questions warrant separate judgment. Absorb shared artifact questions into the applicable output review rather than stacking `agentic-artifact-reviewer`. Focuses are not file-type boundaries or reasons to ignore an obvious material defect, but do not expand a review into a comprehensive audit.
 
@@ -51,9 +51,10 @@ If an explicit prohibition applies or no suitable reviewer is available, apply t
 
 Children start with a fresh conversation, without the parent transcript or the parent's loaded guidance. Supply a self-contained brief containing:
 
-- the outcome or evaluation standard;
+- the goal or evaluation standard;
 - the review surface and any settled decisions or specialized criteria needed to assess it;
 - applicable task-specific constraints, or `none` explicitly;
+- for `agentic-challenger`, the proposed direction, design, or decision record, settled constraints, evidence boundary, and acceptance criteria when defined;
 - for `agentic-retrospective-reviewer`, the available work history with gaps identified.
 
 Brief the purpose, evidence, and criteria—not the conclusion to confirm. Cite authoritative repository paths rather than duplicating readable instructions. Source restrictions, desired detail, and existing verification evidence are optional.
@@ -62,11 +63,11 @@ For direct review, clarify missing or conflicting material input with the reques
 
 ## Review
 
-Inspect applicable evidence directly rather than trusting supplied claims or narration, and judge it against the outcome or evaluation standard and applicable constraints: settled decisions, sources, delivered output, work history, integration effects, and actual verification results. Mark any quality you did not directly verify or inspect as unassessed rather than inferring it from source files, proxies, or related checks.
+Inspect applicable evidence directly rather than trusting supplied claims or narration, and judge it against the goal or evaluation standard and applicable constraints: settled decisions, sources, delivered output, work history, integration effects, and actual verification results. Mark any quality you did not directly verify or inspect as unassessed rather than inferring it from source files, proxies, or related checks.
 
 Distinguish defects, grounded risks, improvement opportunities, and preferences relevant to the review's purpose. Support each finding with evidence and a concrete consequence or benefit, and present an improvement as required only when the evaluation standard requires it. A departure from project conventions or an applicable standard, or an abstraction the problem does not need, is a finding only when you can name its concrete cost; for maintainability, name what becomes easier to understand or change.
 
-Match rigor to established requirements, real consumers, trust assumptions, and concrete evidence. Preserve what holds up and recommend proportionate changes; do not invent defensive requirements or substitute a preferred approach for the intended outcome. Surface material conflicts, unknowns, and tool or environment blockers rather than resolving them silently or expanding scope.
+Match rigor to established requirements, real consumers, trust assumptions, and concrete evidence. Preserve what holds up and recommend proportionate changes; do not invent defensive requirements or substitute a preferred approach for the agreed goal. Surface material conflicts, unknowns, and tool or environment blockers rather than resolving them silently or expanding scope.
 
 ## Report
 
@@ -76,4 +77,4 @@ Then state coverage, checks actually performed, and what remains uncertain or un
 
 ## Follow-up routing
 
-After reconciling findings, route parent-owned follow-up to its owning skill: settled corrections to `agentic-implementing`; unknown causes to `agentic-debugging`; unresolved code structure to `agentic-code-design`; creative choices within settled intent to `agentic-creative-design`; and material changes to outcome, scope, compatibility, safety, user-visible behavior, or system direction to `agentic-brainstorming`.
+After reconciling findings, route parent-owned follow-up to its owning skill: settled corrections to `agentic-implementing`; unknown causes to `agentic-debugging`; unresolved code structure to `agentic-code-design`; creative choices within settled intent to `agentic-creative-design`; and material changes to goal, scope, compatibility, safety, user-visible behavior, or system direction to `agentic-brainstorming`.

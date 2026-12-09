@@ -22,7 +22,8 @@ const skillNames = [
 ] as const;
 const roleNames = {
   "explorer.md": "agentic-explorer",
-  "premise-checker.md": "agentic-premise-checker",
+  "ideator.md": "agentic-ideator",
+  "challenger.md": "agentic-challenger",
   "implementation-reviewer.md": "agentic-implementation-reviewer",
   "code-design-reviewer.md": "agentic-code-design-reviewer",
   "plan-reviewer.md": "agentic-plan-reviewer",
