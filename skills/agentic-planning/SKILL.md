@@ -28,6 +28,6 @@ Treat the plan as a revisable route, not a frozen contract: files, order, mechan
 
 ## Review and persistence
 
-**Review checkpoint:** Before relying on the plan, read and apply `agentic-reviewing` to the plan's route, using `agentic-plan-reviewer`.
+**Review checkpoint:** Before relying on the plan, read and apply `agentic-reviewing` to the plan's route, using `agentic-reviewer` with focus `plan` (adding `code-design` when an unreviewed structural sketch is part of the plan).
 
 Keep plans in the active interaction by default; create or update a plan file only when requested or required by applicable repository instructions within write authority. Do not invent hidden state or a plan lifecycle.

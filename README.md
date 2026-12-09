@@ -24,7 +24,7 @@ To run from a local checkout:
 claude --plugin-dir /absolute/path/to/agentic-skills
 ```
 
-Role names are prefixed with `agentic-skills:`, for example `agentic-skills:agentic-implementation-reviewer`. `.claude-plugin/` omits `version` so that updates track Git commits.
+Role names are prefixed with `agentic-skills:`, for example `agentic-skills:agentic-reviewer`. `.claude-plugin/` omits `version` so that updates track Git commits.
 
 ### Antigravity
 
@@ -74,7 +74,7 @@ When launching Codex subagents, select fresh, no-history context.
 
 ### omp (Oh My Pi)
 
-`omp` reuses the Claude Code marketplace catalog and discovers [`skills/`](skills) and [`agents/`](agents) natively. Roles use unprefixed names, such as `agentic-implementation-reviewer`.
+`omp` reuses the Claude Code marketplace catalog and discovers [`skills/`](skills) and [`agents/`](agents) natively. Roles use unprefixed names, such as `agentic-reviewer`.
 
 ```bash
 omp plugin marketplace add hypnotox/agentic-skills
@@ -138,13 +138,8 @@ Each role runs in a fresh conversation and knows only its role text and brief, s
 | [`agentic-ideator`](agents/ideator.md) | problem or initial goal; known constraints; evidence boundary; applicable task-specific constraints or `none` |
 | [`agentic-challenger`](agents/challenger.md) | goal; proposed direction, design, or decision record; acceptance criteria (if defined); settled constraints; evidence boundary; applicable task-specific constraints or `none` |
 | [`agentic-implementer`](agents/implementer.md) | goal; settled constraints; write boundary; applicable task-specific constraints or `none`; acceptance checks |
-| [`agentic-implementation-reviewer`](agents/implementation-reviewer.md) | review brief |
-| [`agentic-code-design-reviewer`](agents/code-design-reviewer.md) | review brief |
-| [`agentic-plan-reviewer`](agents/plan-reviewer.md) | review brief |
-| [`agentic-instruction-reviewer`](agents/instruction-reviewer.md) | review brief |
-| [`agentic-artifact-reviewer`](agents/artifact-reviewer.md) | review brief |
-| [`agentic-creative-reviewer`](agents/creative-reviewer.md) | review brief |
-| [`agentic-retrospective-reviewer`](agents/retrospective-reviewer.md) | review brief; available work history, with gaps identified |
+| [`agentic-reviewer`](agents/reviewer.md) | review brief with `focus` lens(es) (`implementation`, `code-design`, `plan`, `instruction`, `artifact`, or `retrospective`, which requires available work history and gaps) |
+| [`agentic-creative-reviewer`](agents/creative-reviewer.md) | review brief with domain(s) (visual composition, typography, or motion) |
 
 A review brief is defined in [`agentic-reviewing`](skills/agentic-reviewing/SKILL.md#establish-the-review-brief).
 
@@ -154,7 +149,7 @@ Work from a Git checkout of [the repository](https://github.com/hypnotox/agentic
 
 Generated files, from [`scripts/generate-agents.ts`](https://github.com/hypnotox/agentic-skills/blob/main/scripts/generate-agents.ts):
 
-- the reviewer Markdown files in `agents/`, from [`templates/reviewers/`](https://github.com/hypnotox/agentic-skills/tree/main/templates/reviewers) and the `## Review` and `## Report` sections of [`agentic-reviewing`](skills/agentic-reviewing/SKILL.md);
+- the reviewer Markdown files in `agents/`, from [`templates/reviewers/`](https://github.com/hypnotox/agentic-skills/tree/main/templates/reviewers) and the `## Review`, `## Report`, and (where referenced) `## Focus lenses` sections of [`agentic-reviewing`](skills/agentic-reviewing/SKILL.md);
 - all TOML roles in `codex/agents/` and OpenCode subagents in `opencode/agents/`, from the Markdown roles in `agents/`.
 
 The other roles in `agents/` (`explorer.md`, `ideator.md`, `challenger.md`, `implementer.md`) are handwritten. After editing any source, regenerate and run all checks:

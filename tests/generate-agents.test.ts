@@ -48,6 +48,18 @@ describe("reviewer composition", () => {
     expect(() => renderReviewer(template, role, reviewing.replace("## Report", "## Other report"))).toThrow("## Report");
   });
 
+  test("expands optional focus-lenses token inside a role's focus section without duplicating its heading", () => {
+    const lensRole = role.replace("Specific focus.", "Select active lenses.\n\n{{focus-lenses}}");
+    const reviewingWithLenses = `${reviewing}\n## Focus lenses\n\n### First lens\n\nFirst rule.\n\n### Second lens\n\nSecond rule.\n`;
+    const result = renderReviewer(template, lensRole, reviewingWithLenses);
+    expect(result).toContain("## Focus\n\nSelect active lenses.\n\n### First lens\n\nFirst rule.\n\n### Second lens\n\nSecond rule.\n\n## Report\n");
+    expect(result).not.toContain("## Focus lenses");
+    expect(result).not.toContain("{{");
+    expect(() => renderReviewer(template, lensRole, reviewing)).toThrow("## Focus lenses");
+    expect(() => renderReviewer(template, lensRole, `${reviewing}\n## Focus lenses\n\n`)).toThrow("## Focus lenses");
+    expect(() => renderReviewer(template, role.replace("Specific focus.", "{{unknown-token}}"), reviewingWithLenses)).toThrow("token");
+  });
+
   test("committed reviewers match their authoritative sources", async () => {
     expect(await generateAgents(root, true)).toEqual([]);
   });

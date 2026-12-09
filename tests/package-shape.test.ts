@@ -24,13 +24,8 @@ const roleNames = {
   "explorer.md": "agentic-explorer",
   "ideator.md": "agentic-ideator",
   "challenger.md": "agentic-challenger",
-  "implementation-reviewer.md": "agentic-implementation-reviewer",
-  "code-design-reviewer.md": "agentic-code-design-reviewer",
-  "plan-reviewer.md": "agentic-plan-reviewer",
-  "instruction-reviewer.md": "agentic-instruction-reviewer",
-  "artifact-reviewer.md": "agentic-artifact-reviewer",
+  "reviewer.md": "agentic-reviewer",
   "creative-reviewer.md": "agentic-creative-reviewer",
-  "retrospective-reviewer.md": "agentic-retrospective-reviewer",
   "implementer.md": "agentic-implementer",
 } as const;
 

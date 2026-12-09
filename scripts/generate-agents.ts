@@ -14,6 +14,19 @@ function section(markdown: string, heading: string): string {
   return result.trimEnd();
 }
 
+function sectionBody(markdown: string, heading: string): string {
+  const body = section(markdown, heading).replace(/^## [^\n]*(?:\n+|$)/, "");
+  if (!body) throw new Error(`Reviewing skill "## ${heading}" section must not be empty.`);
+  return body;
+}
+
+function expandFocus(focus: string, reviewing: string): string {
+  return focus.trimEnd().replace(/\{\{([^{}]+)\}\}/g, (_, key: string) => {
+    if (key === "focus-lenses") return sectionBody(reviewing, "Focus lenses");
+    throw new Error(`Unknown focus token: {{${key}}}`);
+  });
+}
+
 function parseCanonicalRole(markdown: string): { name: string; description: string; instructions: string } {
   const match = markdown.replaceAll("\r\n", "\n").match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!match) throw new Error("Agent must start with YAML frontmatter.");
@@ -41,7 +54,7 @@ export function renderReviewer(template: string, role: string, reviewing: string
   const slots: Record<string, string> = {
     introduction: parts[0].trimEnd(),
     review: section(reviewing, "Review"),
-    focus: parts[1].trimEnd(),
+    focus: expandFocus(parts[1], reviewing),
     report: section(reviewing, "Report"),
   };
   const tokens = [...template.matchAll(/\{\{([^{}]+)\}\}/g)].map((match) => match[1]);
