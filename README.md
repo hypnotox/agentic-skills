@@ -116,12 +116,16 @@ opencode plugin update git+https://github.com/hypnotox/agentic-skills.git
 
 ## Skills
 
+For substantial interactive work, the coordinating agent explains the current system, investigates uncertainties and compares approaches. Expect architecture and pseudocode for software, or a suitable outline or study for other media. The agent waits for agreement on the design before starting or delegating implementation, then walks you through the result and key trade-offs at delivery.
+
+Routine edits and previously agreed designs can proceed directly. You can also delegate decisions explicitly. [Brainstorming](skills/agentic-brainstorming/SKILL.md#agree-on-the-design) covers interactive, unattended and delegated work.
+
 | Skill | Focus |
 |---|---|
 | [`agentic-exploration`](skills/agentic-exploration/SKILL.md) | Orientation and bounded factual exploration |
 | [`agentic-artifact-design`](skills/agentic-artifact-design/SKILL.md) | Purpose, form, and ownership of documents, agent guidance, and assets, plus defaults for every document and behavior-changing guidance edit |
 | [`agentic-creative-design`](skills/agentic-creative-design/SKILL.md) | Visual composition, typography, and motion in actual presentation or playback |
-| [`agentic-brainstorming`](skills/agentic-brainstorming/SKILL.md) | Open-ended brainstorming and material goal or direction choices |
+| [`agentic-brainstorming`](skills/agentic-brainstorming/SKILL.md) | Open questions, alternatives, probes and agreement on substantial designs |
 | [`agentic-code-design`](skills/agentic-code-design/SKILL.md) | Target structure for agreed behavior, plus code defaults for every code edit |
 | [`agentic-debugging`](skills/agentic-debugging/SKILL.md) | Unexpected behavior or output in code or any other medium with an unknown cause |
 | [`agentic-planning`](skills/agentic-planning/SKILL.md) | Proportionate sequencing for settled work |

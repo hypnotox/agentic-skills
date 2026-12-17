@@ -45,7 +45,7 @@ Match pass count to attention demand:
 - **Split parallel passes:** For large or structurally complex changes where lenses compete for attention (e.g., a large multi-module diff needing deep test/behavior verification alongside architectural simplification), or distinct creative modalities (visual presentation vs. motion playback in `agentic-creative-reviewer`), launch separate parallel passes with narrow focus.
 - **Boundaries:** Run `retrospective` separately after result-review reconciliation, never bundled with deliverable lenses. Absorb shared artifact questions into the applicable output review (`implementation` already checks affected doc claims) rather than stacking `artifact`. Focuses are not file-type boundaries or reasons to ignore an obvious material defect, but never expand a review into a comprehensive audit.
 
-The parent selects coverage, consolidates and reconciles findings against evidence and agreed constraints, makes authorized corrections, refreshes affected checks, rechecks conclusions affected by substantive revisions, and reports material limitations. Review adds no approval stage and does not settle user-owned consequential choices. Reviewers do not delegate.
+The parent selects coverage, reconciles findings against evidence and agreed constraints, makes authorized corrections, refreshes checks and revisits conclusions affected by substantive revisions. Bring consequential objections and alternatives into the design discussion or delivery summary. Explain which changed the result and why others were declined. Report material limitations. Review adds no approval stage and does not settle user-owned consequential choices. Reviewers do not delegate.
 
 If an explicit prohibition applies or no suitable reviewer is available, apply the matching lens in [Focus lenses](#focus-lenses) directly (or the domain and inspection criteria in `agentic-creative-design` for creative output, or challenge premises, acceptance criteria, and alternatives directly when `agentic-challenger` applies) and disclose the reason and lack of independence. Absence of a separate operator request is not a prohibition.
 
@@ -91,7 +91,7 @@ Match rigor to established requirements, real consumers, trust assumptions, and 
 
 ### `plan`
 
-- **Alignment & blockers:** Compare the route against agreed goal, acceptance criteria, constraints, and settled design; surface hidden unresolved decisions or blockers rather than resolving them.
+- **Alignment & blockers:** Compare the route against the agreed goal, acceptance criteria, constraints and design. Flag foreseeable material choices left to implementers, including trials without a deciding observation and agreed responses. Surface blockers without resolving them.
 - **Step necessity:** Every step must serve the goal, a necessary enabling change, or an evidenced risk; challenge speculative flexibility, hardening, compatibility work, and unrelated cleanup.
 - **Dependencies & ownership:** Check coherent change grouping, real sequential dependencies (trials before dependent work), helpful parallelism, and single ownership of shared work and seams. Do not demand artificial phase ceremony, unnecessary delegation, or per-step proofs for linear work.
 - **Revisable detail:** Preserve consequential settled decisions without prescribing incidental edits; keep plans revisable under authoritative goal/constraints (no fixed file lists or exhaustive task inventories).

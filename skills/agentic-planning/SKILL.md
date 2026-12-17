@@ -11,11 +11,11 @@ Safety, permissions, harness constraints, explicit requests, and applicable repo
 
 ## Build a revisable route
 
-Inspect current state, dependencies, and verification surfaces. Before laying out dependent work, resolve factual unknowns through `agentic-exploration`, route unresolved material choices to `agentic-brainstorming`, and for code changes apply `agentic-code-design` when a structural question remains or the proposed structure itself meets the review trigger in `agentic-reviewing`. Surface what stays unresolved as blockers rather than disguising it as tasks, and preserve settled choices unless consequential new evidence reopens them.
+Inspect current state, dependencies and verification surfaces. Check the whole route for decisions hidden in later steps, especially at integration points. Resolve factual unknowns through `agentic-exploration` and material choices through `agentic-brainstorming` before planning dependent work. Apply `agentic-code-design` to open structural questions and proposed structures meeting the review trigger. Surface unresolved prerequisites as blockers.
 
 1. State the agreed goal, acceptance criteria (when defined), and settled constraints.
 2. Group work into coherent changes to behavior, responsibilities, architecture, state, or integration.
-3. Order real sequential dependencies—including proportionate trials before dependent work or polish—identify independent work that can run in parallel (including via subagents), and mark where separately changed parts meet; keep genuinely sequential work flat rather than inventing artificial phase ceremony.
+3. Explain real dependencies, where independent work can run in parallel and how the parts meet. Place trials before dependent work and rough passes before polish. For conditional decisions, carry forward what to observe and which action each outcome calls for.
 4. Assign delegation ownership where fresh context or parallel execution helps, keeping shared and integration seams with one owner.
 5. Place verification where it meaningfully establishes the goal; not every step needs its own proof.
 

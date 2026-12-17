@@ -1,11 +1,11 @@
 ---
 name: agentic-code-design
-description: Choose or review code structure for agreed behavior before dependent work, including ownership, state, contracts, dependencies, and refactor boundaries; also use for the code defaults on every code edit.
+description: Design or review substantial code changes, including ownership, state, contracts, dependencies and refactor boundaries, or resolve structural questions. Also use for code defaults on every code edit.
 ---
 
 # Agentic code design
 
-Use this skill when agreed behavior raises a structural question about ownership, state, invariants, dependencies, contracts, or enabling refactoring, or when the proposed structure itself meets the review trigger in `agentic-reviewing`. Skip the design method for mechanical edits that already fit the current model, but apply [Code defaults](#code-defaults) to every code change, including routine edits. `agentic-exploration` establishes current structure; `agentic-brainstorming` owns material changes to goals, scope, compatibility, safety, user-visible behavior, or system direction (and pulls in this skill's model and refactor criteria during technical brainstorming); `agentic-planning` sequences settled work; `agentic-implementing` makes routine local choices.
+Apply the design method to substantial code work, structural questions and proposed structures that meet the review trigger in `agentic-reviewing`. Mechanical edits that fit the current model need only [Code defaults](#code-defaults), which apply to every code edit. `agentic-exploration` establishes current structure. Use this skill for the technical content of `agentic-brainstorming`'s upfront discussion.
 
 Safety, permissions, harness constraints, explicit requests, and applicable repository instructions remain authoritative; surface material conflicts rather than resolving them silently. Selecting this skill grants no edit authority; bounded enabling refactors require implementation authority from the task.
 
@@ -39,12 +39,17 @@ Trace affected owners, callers, representations, public contracts, generated ref
 
 Base compatibility on real consumers. Migrate consumers and remove obsolete paths once no longer needed; any temporary parallel path needs a concrete reason and removal condition. Identify the narrowest meaningful verification seam for each invariant or contract.
 
+## Walk through the design
+
+In the proposal to the user, trace a representative operation from caller through the owner of state and behavior to the observable result. **Include a short pseudocode block** showing the key types or signatures and how the calls fit together. Sketch where each serious alternative differs, sharing the common path once. Omit patch-level detail.
+
+Explain the invariant or constraint that favors the recommendation, whether the change fits locally or needs a bounded refactor, and where to test it. When a pattern, language feature or runtime behavior matters, explain why it works here and when its trade-offs would change.
+
 ## Review and steering
 
 **Review checkpoint:** Before a proposed structure becomes a dependency of a specification, plan, or implementation, read and apply `agentic-reviewing` to the proposed structure, using `agentic-reviewer` with focus `code-design`. Supply agreed behavior, constraints, current model, and proposed structure (an inline sketch suffices), and reassess material structural changes before relying on them. `agentic-challenger` assesses direction, premises, acceptance criteria, and overall approach fit rather than internal contracts or Code defaults; when a brainstorming sketch already passed `agentic-challenger`, run a separate pre-implementation `code-design` pass only when substantive internal structural questions remain or the structure expands beyond the sketch (`agentic-implementing` still reviews the delivered diff).
 
-- **Interactive work:** For substantial work whose implementation shape is not settled, share a developer-facing design sketch before editing or delegating: where behavior and state live (ownership and data flow), key types or signatures with short pseudo-code or a call-site snippet (~5–15 lines) showing how the core mechanism reads, named patterns or idioms where they earn their keep, an explicit local-change versus bounded enabling-refactor callout, and the verification seam—keeping detail to what aids steering. Recommend an option and let the user settle consequential structural choices unless explicitly delegated; an announcement right before editing is not a steering point. Reuse settled sketches (including from `agentic-brainstorming`) and make routine local choices directly.
-- **Autonomous or unattended work:** Make the best reversible structural choice, record the assumption and rationale, and continue. Stop and surface choices that are hard to reverse or rest on unresolved requirements that materially change the goal.
+For substantial interactive work or unresolved consequential choices, apply `agentic-brainstorming`'s comparison and agreement process before implementing or assigning writes. Bring this sketch and material review findings into that discussion. Reuse an accepted design, make routine local choices directly and follow that skill's decision rules for delegated or unattended work.
 
 ## Return the design
 

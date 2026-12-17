@@ -12,7 +12,7 @@ Safety, permissions, harness constraints, explicit requests, and applicable repo
 ## Investigate
 
 1. Start from observed evidence and state the expected behavior and its basis.
-2. Attempt a minimal reproduction without discarding relevant conditions (continue investigating if reliable reproduction is unavailable).
+2. Attempt a minimal reproduction without discarding relevant conditions. If reproducing requires substantial work such as building a replay harness, apply `agentic-brainstorming` to that study first. Continue investigating if reliable reproduction is unavailable.
 3. Form specific, falsifiable hypotheses.
 4. Run the narrowest check that distinguishes a hypothesis from plausible alternatives.
 5. Refute, refine, and retest until evidence establishes the cause or the available boundary cannot resolve it.
@@ -23,7 +23,8 @@ Safety, permissions, harness constraints, explicit requests, and applicable repo
 
 ## Result and handoff
 
-- **Supported cause:** Before changing production behavior or delivered output, establish a proportionate regression oracle, preferring a deterministic automated test that fails before the fix and passes afterward; otherwise explain why and use a reproducible alternative. Adding the oracle may be the first authorized mutation.
+- **Supported cause:** Walk through how the failure arises and what evidence distinguishes it from plausible alternatives. Explain why the proposed fix addresses the cause. For substantial fixes or material choices, apply `agentic-brainstorming` before writing a test that commits to a remedy or expected behavior. Keep diagnostic reproductions independent of that choice.
+- **Regression check:** Before changing production behavior or delivered output, establish a proportionate regression oracle. Prefer a deterministic automated test that fails before the fix and passes afterward. Otherwise explain why and use a reproducible alternative.
 - **Unresolved cause:** For intermittent, environment-dependent, or evidence-limited failures, `unresolved` is an honest terminal result. Report eliminated hypotheses, any remaining explanation the evidence supports, evidence limits, and the next discriminating experiment.
 
 Route a supported fix to `agentic-implementing` (or the skill owning the output), structural questions to `agentic-code-design`, and material scope/behavior/direction choices to `agentic-brainstorming`.

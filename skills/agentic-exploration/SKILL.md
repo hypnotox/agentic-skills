@@ -18,6 +18,8 @@ Before substantial fresh work, takeover, or widened scope:
 3. Separate directly observed facts, inferences, and unknowns.
 4. State constraints, source boundaries, and unresolved blockers (including missing tools, permissions, or environment limits).
 
+Give the user enough context to judge proposals. Trace a representative case through the existing system or artifact, showing where the relevant behavior comes from and what constrains it. Identify decisions ahead and which unknowns could change them. Fold this into the design discussion when possible. Delegates report to the parent.
+
 Prefer direct reads of known sources over broad exploration.
 
 ## Explore

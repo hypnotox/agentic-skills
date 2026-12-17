@@ -20,6 +20,8 @@ After higher-authority instructions, follow in order:
 
 Inspect only what is needed: applicable instructions, destination owner, relevant indexes, a few same-kind examples, templates/generated markers, and doc checks. Edit the owning source rather than generated output, then regenerate and verify.
 
+For substantial artifacts or material choices, apply `agentic-brainstorming` before drafting or assigning production work, even with a clear brief. Show how a representative reader or system would use each serious alternative. Use an outline, sample passage or specimen to explain what the proposed structure makes easier or harder. Combine this with any creative or technical design in one discussion.
+
 ## Document defaults
 
 Apply these defaults to every document edit, however small, including pull request descriptions. Project conventions, required templates, and the destination's format take precedence. Each sentence, section, and element must serve a concrete reader need now: something it lets the reader do, decide, or understand, even if that reader arrives months later.
@@ -70,5 +72,7 @@ Check purpose, consumer usability, factual alignment with sources, single owners
 For guidance, verify the behavior it is meant to change. Check discovery by setting a realistic request against neighboring descriptions. Where practical and permitted, check execution by giving a fresh agent the guidance it would actually receive and inspecting its action, including a nearby case where the guidance should not apply; for consequential changes, compare old and new behavior on the same cases. A required instruction review may use the same cases. Report predicted behavior separately from observed behavior. A careful reading can suffice to verify minor edits; whether independent review is required is still decided by the trigger in `agentic-reviewing`.
 
 **Review checkpoint:** When this skill owns completion of a standalone artifact, read and apply `agentic-reviewing` to it before delivery. Use `agentic-reviewer` with focus `instruction` for guidance whose primary risk is agent behavior, and `artifact` for other documents and assets (`agentic-reviewing` routes decision records to `agentic-challenger`); add another lens or pass only for a distinct question.
+
+When delivering a substantial standalone artifact, walk the user through the result from the consumer's perspective. Explain the choices that shaped it, any departures from the design and what you verified.
 
 Keep the artifact in the active interaction unless a file is requested or required by applicable instructions within write authority; do not invent documentation, logs, or process artifacts.

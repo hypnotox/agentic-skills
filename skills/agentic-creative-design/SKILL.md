@@ -9,14 +9,14 @@ Use this skill for visual design (illustration, graphics, interfaces, 3D work, a
 
 Safety, permissions, harness constraints, explicit requests, and applicable repository instructions remain authoritative; surface material conflicts rather than resolving them silently. This skill supplies method only and grants no mutation, persistence, publication, or deployment authority. Keep studies and output files within the task's authorization.
 
-Route material changes to goal, scope, compatibility, safety, user-visible behavior, or system direction to `agentic-brainstorming`. Leave code structure and technical implementation to the applicable engineering skills.
+For substantial work or material choices, apply `agentic-brainstorming` before production or write delegation, even within an established style. Discuss the creative treatment alongside any artifact or engineering choices. Use the engineering skills for code structure and implementation.
 
 ## Establish intent and rough passes
 
 1. Establish what the work should communicate, evoke, or invite the viewer to notice, along with the audience, carrier or surroundings, owner, expected lifetime, required format, intended speed or states, and real constraints. Reuse established context; surface missing input only when it would materially alter the work.
 2. Inspect relevant references and distinguish defining qualities from interpretations and deliberate departures. Let agreed intent govern clarity, ambiguity, abstraction, distortion, and stylization; realism and physical plausibility are requirements only when the brief calls for them.
-3. Settle silhouettes, major masses, proportions, hierarchy, key poses, timing, and transitions through proportionate rough passes—such as thumbnails, blockouts, color studies, layout specimens, or rough motion passes—before investing in detail or polish.
-4. Iterate through rough passes internally when direction is settled. In interactive work, pause to align on rough passes when visual direction, composition, or motion feel remains open. In autonomous or unattended work, make the best reversible choice, state the assumption and rationale in the active interaction, and continue; stop and surface choices that are hard to reverse or rest on unresolved requirements that materially change the goal.
+3. Use proportionate rough passes such as thumbnails, blockouts, color studies, layout specimens or motion studies to settle composition, form and timing before investing in detail. In interactive work, agree on the scope and purpose of any substantial study before starting it.
+4. In interactive work, show the treatments that matter to the decision and explain how composition, hierarchy, key poses, timing or transitions affect what the viewer sees, feels or can do. Iterate independently within the agreed direction.
 
 ## Visual composition, form, and color
 
@@ -55,4 +55,4 @@ Isolated previews, readable specimens, stills, slow playback, production setting
 
 **Review checkpoint:** Before delivery, read and apply `agentic-reviewing` to the delivered output, using `agentic-creative-reviewer`. Include shared artifact questions (purpose, consumer, context, ownership, lifecycle) in this review rather than stacking a separate artifact review, and reinspect affected output or playback after revisions. The parent owns independent review; delegated children return their work without a separate review cycle.
 
-Report the delivered result, actual inspection or playback and review evidence, any intentional departures (when applicable), and qualities left unassessed or blocked.
+Walk through the delivered experience and explain how key choices shaped it. Report actual inspection or playback and review evidence, intentional departures and qualities left unassessed or blocked.

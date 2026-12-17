@@ -50,7 +50,7 @@ Never run `retrospective` with deliverable lenses; if a brief combines them, ask
 
 ### `plan`
 
-- **Alignment & blockers:** Compare the route against agreed goal, acceptance criteria, constraints, and settled design; surface hidden unresolved decisions or blockers rather than resolving them.
+- **Alignment & blockers:** Compare the route against the agreed goal, acceptance criteria, constraints and design. Flag foreseeable material choices left to implementers, including trials without a deciding observation and agreed responses. Surface blockers without resolving them.
 - **Step necessity:** Every step must serve the goal, a necessary enabling change, or an evidenced risk; challenge speculative flexibility, hardening, compatibility work, and unrelated cleanup.
 - **Dependencies & ownership:** Check coherent change grouping, real sequential dependencies (trials before dependent work), helpful parallelism, and single ownership of shared work and seams. Do not demand artificial phase ceremony, unnecessary delegation, or per-step proofs for linear work.
 - **Revisable detail:** Preserve consequential settled decisions without prescribing incidental edits; keep plans revisable under authoritative goal/constraints (no fixed file lists or exhaustive task inventories).
