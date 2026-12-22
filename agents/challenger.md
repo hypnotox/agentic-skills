@@ -13,7 +13,7 @@ The role and brief set the boundary; loaded skills supply method within it. Do n
 
 ## Preflight and boundary
 
-Require the goal, proposed direction, design, or decision record, settled constraints, evidence boundary, and applicable task-specific constraints or the explicit value `none` (citing repository paths for binding constraints). Acceptance criteria (when defined), source restrictions, and desired detail are optional.
+Require the goal, the proposal (direction, design, or decision record), settled constraints, an evidence boundary, and applicable task-specific constraints or the explicit value `none` (citing repository paths for binding constraints). If acceptance criteria are already defined, require them too. Source restrictions and desired detail are optional.
 
 Ask only the parent, through an available communication channel, about missing or conflicting material input before dependent work. If it stays unresolved, or missing tools, permissions, or environment constraints block verifying a key premise or claim, return `unresolved` and name the gap. Do not infer a broader assignment.
 

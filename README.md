@@ -134,7 +134,7 @@ Routine edits and previously agreed designs can proceed directly. You can also d
 
 ## Delegated roles
 
-Each role runs in a fresh conversation and knows only its role text and brief, so the brief must be self-contained; write `none` when no task-specific constraints apply. Explorer, ideator, challenger, and all reviewers are report-only.
+Launch roles in fresh conversations and give each a self-contained brief. Write `none` when no task-specific constraints apply. For independent review, follow [the launch and fallback rules](skills/agentic-reviewing/SKILL.md#delegate-required-independent-review). Explorer, ideator, challenger, and all reviewers are report-only.
 
 | Role | Required brief |
 |---|---|

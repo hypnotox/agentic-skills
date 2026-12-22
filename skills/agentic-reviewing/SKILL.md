@@ -26,6 +26,8 @@ Reuse directly applicable independent review instead of repeating it; reuse cove
 
 When new independent review is required, or a retrospective checkpoint calls for independent judgment, delegate to a suitable available reviewer—no separate operator request is needed within active task, permission, and role boundaries.
 
+Launch each independent reviewer, including `agentic-challenger`, in fresh context. When the harness offers a choice, explicitly select a conversation without the parent transcript.
+
 | Role | Focus lens | Primary question |
 |---|---|---|
 | `agentic-reviewer` | `implementation` | Does the implementation deliver agreed behavior and verification? |
@@ -47,11 +49,11 @@ Match pass count to attention demand:
 
 The parent selects coverage, reconciles findings against evidence and agreed constraints, makes authorized corrections, refreshes checks and revisits conclusions affected by substantive revisions. Bring consequential objections and alternatives into the design discussion or delivery summary. Explain which changed the result and why others were declined. Report material limitations. Review adds no approval stage and does not settle user-owned consequential choices. Reviewers do not delegate.
 
-If an explicit prohibition applies or no suitable reviewer is available, apply the matching lens in [Focus lenses](#focus-lenses) directly (or the domain and inspection criteria in `agentic-creative-design` for creative output, or challenge premises, acceptance criteria, and alternatives directly when `agentic-challenger` applies) and disclose the reason and lack of independence. Absence of a separate operator request is not a prohibition.
+If an explicit prohibition applies or no suitable reviewer can run in fresh context, apply the matching lens in [Focus lenses](#focus-lenses) directly (or the domain and inspection criteria in `agentic-creative-design` for creative output, or challenge premises, acceptance criteria, and alternatives directly when `agentic-challenger` applies) and disclose the reason and lack of independence. Absence of a separate operator request is not a prohibition.
 
 ## Establish the review brief
 
-Children start with a fresh conversation without parent transcript or loaded guidance. Supply a self-contained brief with:
+Do not assume the reviewer has loaded the same guidance. Supply a self-contained brief with:
 
 - `focus`: active lens(es) for `agentic-reviewer`, or briefed domain(s) for `agentic-creative-reviewer`;
 - goal or evaluation standard;
