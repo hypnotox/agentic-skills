@@ -9,6 +9,12 @@ Use this skill for open-ended discussion, material choices and upfront design. J
 
 Safety, permissions, harness constraints, explicit requests, and applicable repository instructions remain authoritative; surface material conflicts rather than resolving them silently.
 
+## Guide the conversation
+
+Answer the user's latest question and connect it back to the goal of the brainstorm. As the discussion progresses, weave what you've agreed and what remains open into your replies. Distinguish suggestions from decisions. After a side question, return to any material choice that still needs the user's input.
+
+When you have enough to move forward, briefly recap what's settled and say what you're ready to do. Offer that concrete next step, or proceed if it's already authorized and the necessary decisions are settled. If the goal was simply to explore, summarize where the discussion led without forcing a decision or inventing a follow-up.
+
 ## Frame the goal and explore options
 
 1. Use `agentic-exploration` to establish how things work now. Separate the goal, constraints and acceptance criteria from suggested mechanisms, examples and current tuning. Respect explicit requirements. Identify the consequential decisions across the whole change, including integration and verification.

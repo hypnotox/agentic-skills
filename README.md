@@ -116,6 +116,8 @@ opencode plugin update git+https://github.com/hypnotox/agentic-skills.git
 
 ## Skills
 
+During a [brainstorm](skills/agentic-brainstorming/SKILL.md#guide-the-conversation), the agent keeps track of what you've agreed and brings open choices back into the conversation. When there's enough to move forward, it sums up the decisions and offers the next step or continues work you've already authorized.
+
 For substantial work, the coordinating agent explains the current system, investigates uncertainties and compares approaches. Expect architecture and pseudocode for software, or a suitable outline or study for other media. The agent waits for [design agreement](skills/agentic-brainstorming/SKILL.md#agree-on-the-design) before starting or delegating implementation, then walks you through the result and key trade-offs at delivery. Routine edits, previously agreed designs and decisions you explicitly delegate can proceed directly.
 
 When something unexpected happens, the agent investigates and applies a clear fix within the agreed scope. If the problem or the right response remains unclear, the agent brings you the evidence and a recommendation, and continues independent work.
