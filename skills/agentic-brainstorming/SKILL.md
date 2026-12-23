@@ -12,11 +12,10 @@ Safety, permissions, harness constraints, explicit requests, and applicable repo
 ## Frame the goal and explore options
 
 1. Use `agentic-exploration` to establish how things work now. Separate the goal, constraints and acceptance criteria from suggested mechanisms, examples and current tuning. Respect explicit requirements. Identify the consequential decisions across the whole change, including integration and verification.
-2. In interactive work, share relevant facts and ask targeted questions where priorities are unclear. Propose observable acceptance criteria when the goal needs them. For a clear goal, go straight to concrete options.
-3. **Widen ideas with `agentic-ideator` when helpful:**
-   - **Autonomous or unattended work:** Delegate to `agentic-ideator` by default on open or multi-path problems before narrowing on an approach.
-   - **Interactive work:** You may delegate to `agentic-ideator` when fresh context would materially widen an open-ended or multi-path discussion (running before or alongside Step 2's clarifying discussion rather than waiting until the goal settles); prefer delegating when the user asks to explore broader ideas.
-   - This authorizes delegation without a separate operator request within the active task, evidence boundary, and permissions. Brief the problem or initial goal, known constraints, evidence boundary, and applicable task-specific constraints or `none`. Treat its report as input to weigh against evidence, not settled decisions; surface useful clarifying questions, framing refinements, and clearly labeled optional high-leverage adjacent ideas to the user.
+2. Share relevant facts and ask targeted questions where priorities are unclear. Propose observable acceptance criteria when the goal needs them. For a clear goal, go straight to concrete options.
+3. You may delegate to `agentic-ideator` when fresh context would materially widen an open-ended or multi-path discussion, including before or alongside clarification. Prefer doing so when the user asks for broader ideas.
+   - No separate operator request is needed within the active task, evidence boundary, and permissions. Brief the problem or initial goal, known constraints, evidence boundary, and applicable task-specific constraints or `none`.
+   - Weigh the report against evidence. Surface useful clarifying questions, framing refinements, and clearly labeled optional high-leverage adjacent ideas to the user.
 4. Challenge the user's suggestion and your own preferred approach on equal terms, even when both work. Look for 2–3 genuinely different approaches and compare them against the same constraints. Show how each would work, what it simplifies or costs, and the implications for compatibility and reversibility. If only one path fits, explain what rules out plausible alternatives without inventing any.
 5. Apply the relevant design methods inline. Use `agentic-code-design` for architecture and refactor boundaries, `agentic-artifact-design` for outlines or specimens, and `agentic-creative-design` for visual or motion studies. Teach an experienced collaborator by naming and explaining techniques where they illuminate a choice or a surprising consequence. Skip generic tutorials.
 
@@ -34,8 +33,8 @@ Bring the strongest material objections, gaps and viable counterproposals into t
 
 ## Agree on the design
 
-- In **interactive work**, walk the user through the design, trade-offs and acceptance criteria. For code, include the `agentic-code-design` walkthrough with pseudocode in the proposal. Invite input and wait for confirmation before dependent work, including writing tests, drafting the deliverable or assigning writes. A clear goal, a suggested solution or an announcement of intent does not establish agreement. If the user explicitly delegates a decision, explain your choice and proceed within that authority.
-- In **autonomous or unattended work**, make the best reversible choice after ideation and challenge, state the assumption and rationale in the active interaction, and continue. Stop and surface choices that are hard to reverse or rest on unresolved requirements that materially change the goal.
-- **Delegated agents** return unresolved material choices to the parent.
+Walk the user through the design, trade-offs and acceptance criteria. For code, include the `agentic-code-design` walkthrough with pseudocode in the proposal. Invite input and wait for confirmation before dependent work, including writing tests, drafting the deliverable or assigning writes. A clear goal, a suggested solution or an announcement of intent does not establish agreement.
+
+If the user explicitly delegates a decision, explain your choice and proceed within that authority. Delegated agents return unresolved material choices to the parent. While a decision is open, continue independent work.
 
 Keep the decision in the active interaction by default; persist it only when requested or required by applicable repository instructions within write authority. Once settled, preserve the boundary and reopen it only on consequential new evidence.

@@ -49,7 +49,7 @@ Explain the invariant or constraint that favors the recommendation, whether the 
 
 **Review checkpoint:** Before a proposed structure becomes a dependency of a specification, plan, or implementation, read and apply `agentic-reviewing` to the proposed structure, using `agentic-reviewer` with focus `code-design`. Supply agreed behavior, constraints, current model, and proposed structure (an inline sketch suffices), and reassess material structural changes before relying on them. `agentic-challenger` assesses direction, premises, acceptance criteria, and overall approach fit rather than internal contracts or Code defaults; when a brainstorming sketch already passed `agentic-challenger`, run a separate pre-implementation `code-design` pass only when substantive internal structural questions remain or the structure expands beyond the sketch (`agentic-implementing` still reviews the delivered diff).
 
-For substantial interactive work or unresolved consequential choices, apply `agentic-brainstorming`'s comparison and agreement process before implementing or assigning writes. Bring this sketch and material review findings into that discussion. Reuse an accepted design, make routine local choices directly and follow that skill's decision rules for delegated or unattended work.
+For substantial work or unresolved consequential choices, apply `agentic-brainstorming`'s comparison and agreement process before implementing or assigning writes. Bring this sketch and material review findings into that discussion. Reuse an accepted design, make routine local choices directly and follow that skill's decision rules for explicitly delegated decisions.
 
 ## Return the design
 

@@ -15,8 +15,8 @@ For substantial work or material choices, apply `agentic-brainstorming` before p
 
 1. Establish what the work should communicate, evoke, or invite the viewer to notice, along with the audience, carrier or surroundings, owner, expected lifetime, required format, intended speed or states, and real constraints. Reuse established context; surface missing input only when it would materially alter the work.
 2. Inspect relevant references and distinguish defining qualities from interpretations and deliberate departures. Let agreed intent govern clarity, ambiguity, abstraction, distortion, and stylization; realism and physical plausibility are requirements only when the brief calls for them.
-3. Use proportionate rough passes such as thumbnails, blockouts, color studies, layout specimens or motion studies to settle composition, form and timing before investing in detail. In interactive work, agree on the scope and purpose of any substantial study before starting it.
-4. In interactive work, show the treatments that matter to the decision and explain how composition, hierarchy, key poses, timing or transitions affect what the viewer sees, feels or can do. Iterate independently within the agreed direction.
+3. Use proportionate rough passes such as thumbnails, blockouts, color studies, layout specimens or motion studies to settle composition, form and timing before investing in detail. Settle the scope and purpose of any substantial study under `agentic-brainstorming` before starting it.
+4. Show the treatments that matter to the decision and explain how composition, hierarchy, key poses, timing or transitions affect what the viewer sees, feels or can do. Iterate independently within the agreed direction.
 
 ## Visual composition, form, and color
 

@@ -116,9 +116,9 @@ opencode plugin update git+https://github.com/hypnotox/agentic-skills.git
 
 ## Skills
 
-For substantial interactive work, the coordinating agent explains the current system, investigates uncertainties and compares approaches. Expect architecture and pseudocode for software, or a suitable outline or study for other media. The agent waits for agreement on the design before starting or delegating implementation, then walks you through the result and key trade-offs at delivery.
+For substantial work, the coordinating agent explains the current system, investigates uncertainties and compares approaches. Expect architecture and pseudocode for software, or a suitable outline or study for other media. The agent waits for [design agreement](skills/agentic-brainstorming/SKILL.md#agree-on-the-design) before starting or delegating implementation, then walks you through the result and key trade-offs at delivery. Routine edits, previously agreed designs and decisions you explicitly delegate can proceed directly.
 
-Routine edits and previously agreed designs can proceed directly. You can also delegate decisions explicitly. [Brainstorming](skills/agentic-brainstorming/SKILL.md#agree-on-the-design) covers interactive, unattended and delegated work.
+When something unexpected happens, the agent investigates and applies a clear fix within the agreed scope. If the problem or the right response remains unclear, the agent brings you the evidence and a recommendation, and continues independent work.
 
 | Skill | Focus |
 |---|---|
