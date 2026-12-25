@@ -34,6 +34,7 @@ Never run `retrospective` with deliverable lenses; if a brief combines them, ask
 
 ### `implementation`
 
+- **Tool interfaces:** For caller-visible changes to commands, scripts, or agent tools, apply `agentic-tool-interface-design`. Check the interaction from discovery through the next action against what the intended consumers actually receive.
 - **Behavior & integration:** Compare delivered code against agreed goal and contracts, tracing affected callers, state changes, and seams. Errors must stay distinguishable from valid results, identify what failed and why when known, and fall back only when behavior still satisfies the contract.
 - **Affected docs:** Check claims in touched and relevant untouched docs, instructions, and references against agreed behavior, delivered code, and active decisions. Preserve authoritative agreements, proposal/historical status, and source ownership; a mismatch with intent or an active decision may be a code defect. Flag when artifact clarity or instruction behavior warrants its own lens.
 - **Tests & verification:** Read `Testing and check integrity` in `agentic-implementing`. Anchor invariants: bug fixes and new behavior need a test-first check (exempting behavior-preserving refactors and non-automatable exploratory/creative qualities, not testable logic behind them); tests must exercise real contracts without mocking away behavior under test, assert invariants/results rather than uncontractual wording/counts/coordinates/incidental arrangements, and never weaken, bypass, or remove checks to pass.

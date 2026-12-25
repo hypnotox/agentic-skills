@@ -19,6 +19,7 @@ const skillNames = [
   "agentic-implementing",
   "agentic-planning",
   "agentic-reviewing",
+  "agentic-tool-interface-design",
 ] as const;
 const roleNames = {
   "explorer.md": "agentic-explorer",

@@ -129,6 +129,7 @@ When something unexpected happens, the agent investigates and applies a clear fi
 | [`agentic-creative-design`](skills/agentic-creative-design/SKILL.md) | Visual composition, typography, and motion in actual presentation or playback |
 | [`agentic-brainstorming`](skills/agentic-brainstorming/SKILL.md) | Open questions, alternatives, probes and agreement on substantial designs |
 | [`agentic-code-design`](skills/agentic-code-design/SKILL.md) | Target structure for agreed behavior, plus code defaults for every code edit |
+| [`agentic-tool-interface-design`](skills/agentic-tool-interface-design/SKILL.md) | How people, agents, and programs discover, invoke, and consume results from commands, scripts, and agent tools |
 | [`agentic-debugging`](skills/agentic-debugging/SKILL.md) | Unexpected behavior or output in code or any other medium with an unknown cause |
 | [`agentic-planning`](skills/agentic-planning/SKILL.md) | Proportionate sequencing for settled work |
 | [`agentic-implementing`](skills/agentic-implementing/SKILL.md) | Implementation and verification |

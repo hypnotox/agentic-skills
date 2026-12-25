@@ -13,6 +13,8 @@ Safety, permissions, harness constraints, explicit requests, and applicable repo
 
 ## Implement and verify
 
+When creating or changing the caller-visible behavior of a command, script, or agent tool, apply `agentic-tool-interface-design` from the first interface choice through verification, including for routine edits.
+
 1. **Inspect and respect scope:** Inspect current state and affected contracts before editing. Preserve unrelated and concurrent changes (including by other people or agents) and surface adjacent defects or cleanup rather than expanding into them. Confirm before hard-to-reverse or externally visible actions (deleting unrecoverable data, publishing, pushing, sending messages) unless explicitly authorized by the task or repository workflow.
 2. **Check structural fit:** Check non-trivial code changes against current ownership, state, contracts and dependencies. Apply `agentic-code-design` during design for substantial changes, open structural questions, proposed structures meeting the review trigger, new state or abstractions, changes spanning owners or seams, and special cases or workarounds. Selecting design guidance does not expand edit authority.
 3. **Implement cleanly:** Before every code edit, including routine ones, read the Code defaults in `agentic-code-design` and write to them. Apply their trust and safeguards default to any change touching compatibility, validation, security, or recovery, including non-code changes. Make the smallest coherent change at the semantic owner and clean integration point. Make routine local choices directly, and perform bounded enabling refactors only within task authority. Route newly material goal, scope, compatibility, safety, or direction choices to `agentic-brainstorming`.
