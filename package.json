@@ -41,11 +41,11 @@
     "check": "npm run generate:check && npm run typecheck && npm test && claude plugin validate . && claude plugin validate --strict skills && claude plugin validate --strict agents && agy plugin validate ."
   },
   "devDependencies": {
-    "@types/node": "*",
-    "smol-toml": "*",
-    "typescript": "*",
-    "vitest": "*",
-    "yaml": "*"
+    "@types/node": "^26.4.1",
+    "smol-toml": "^1.9.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.0"
   },
   "omp": {}
 }

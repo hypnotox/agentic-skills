@@ -217,20 +217,21 @@ describe("installable package invariants", () => {
     }
   });
 
-  test("uses always-current development sources and creates no lockfile", async () => {
+  test("uses caret ranges for development tools and locks the same dependencies", async () => {
     const packageManifest = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
+    const caretRange = expect.stringMatching(/^\^\d+\.\d+\.\d+$/);
 
     expect(packageManifest).not.toHaveProperty("peerDependencies");
     expect(packageManifest.devDependencies).toEqual({
-      "@types/node": "*",
-      "smol-toml": "*",
-      typescript: "*",
-      vitest: "*",
-      yaml: "*",
+      "@types/node": caretRange,
+      "smol-toml": caretRange,
+      typescript: caretRange,
+      vitest: caretRange,
+      yaml: caretRange,
     });
 
-    expect(await readFile(join(root, ".npmrc"), "utf8")).toBe("package-lock=false\n");
-    expect(await doesNotExist(join(root, "package-lock.json"))).toBe(true);
+    const lockfile = JSON.parse(await readFile(join(root, "package-lock.json"), "utf8"));
+    expect(lockfile.packages[""].devDependencies).toEqual(packageManifest.devDependencies);
   });
 
   test("contains no generated agentic-workflows machinery", async () => {

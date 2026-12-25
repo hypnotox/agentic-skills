@@ -151,7 +151,7 @@ A review brief is defined in [`agentic-reviewing`](skills/agentic-reviewing/SKIL
 
 ## Development
 
-Work from a Git checkout of [the repository](https://github.com/hypnotox/agentic-skills); the npm package omits the sources below. `npm run check` needs current Node.js and npm, plus the `claude` and `agy` CLIs.
+Work from a Git checkout of [the repository](https://github.com/hypnotox/agentic-skills). The npm package omits the development sources and lockfile. Use `npm ci` to install the locked development dependencies. `npm run check` also needs current Node.js and npm, plus the `claude` and `agy` CLIs.
 
 Generated files, from [`scripts/generate-agents.ts`](https://github.com/hypnotox/agentic-skills/blob/main/scripts/generate-agents.ts):
 
@@ -161,7 +161,7 @@ Generated files, from [`scripts/generate-agents.ts`](https://github.com/hypnotox
 The other roles in `agents/` (`explorer.md`, `ideator.md`, `challenger.md`, `implementer.md`) are handwritten. After editing any source, regenerate and run all checks:
 
 ```bash
-npm install
+npm ci
 npm run generate
 npm run check
 npm pack --dry-run
